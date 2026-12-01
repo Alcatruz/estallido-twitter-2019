@@ -33,6 +33,7 @@ estallido_data/
 |  +- 18_subconjunto_limpio.R  las dos reglas de exclusion y su validacion
 |  +- 19_nucleo_red.R        nucleo legible por audiencia compartida
 |  +- 20_sitio.R             datos del sitio (docs/datos/*.js)
+|  +- 21_nombres.R          el nombre del evento al minuto (docs/datos/nombres.js)
 +- scripts/
 |  +- bajar_resenas_bcn.py   descarga las resenas BCN y extrae la cuenta de X
 |  +- wikidata_diputados.rq  consulta SPARQL de diputados con usuario de X
@@ -59,6 +60,15 @@ Son paginas HTML escritas a mano en `docs/`, que GitHub Pages sirve desde
 `docs/datos/datos.js` y `docs/datos/red.js`, que genera `R/20_sitio.R` desde
 las tablas de `output/tablas` y `data`. Esas tablas no están en el repositorio,
 pero con ellas **el sitio se reconstruye sin el corpus**.
+
+La excepcion es `docs/datos/nombres.js`, que genera `R/21_nombres.R` barriendo
+el corpus completo al minuto, porque la pagina del nombre necesita resolucion
+de segundos y eso no esta en ninguna tabla agregada. El barrido tarda unos
+seis minutos y queda cacheado en `data/processed/nombres_minuto.parquet`, de
+modo que rearmar la pagina no vuelve a leer los 7,6 GB; para repetirlo desde
+cero, correrlo con `options(nombres.rebarrer = TRUE)`. Ese cache tampoco se
+versiona, asi que esa pagina si requiere el corpus; el `nombres.js` ya
+generado esta en el repo y el sitio se sirve igual.
 
 Para verlo en local basta servir la carpeta:
 

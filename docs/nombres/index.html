@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El nombre del evento</title>
+<meta name="description" content="Cuándo se activó cada nombre del 18-O, al minuto: #ChileDespertó circuló 108 veces más que «estallido social» durante los 19 días.">
+<meta name="author" content="Daniel Alcatruz">
+<meta property="og:title" content="El nombre del evento">
+<meta property="og:description" content="Cuándo se activó cada nombre del 18-O, al minuto, dentro de la conversación y no en el top-10.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+
+<nav class="navegacion"><div class="ancho nav-caja">
+  <a class="nav-sitio" href="../">El estallido en Twitter</a>
+  <div class="nav-enlaces">
+    <a href="../">El corpus</a>
+    <a href="../metodo/">Recolección</a>
+    <a href="../red/">La red del 18-O</a>
+    <a href="./" aria-current="page">El nombre</a>
+    <a href="../contagio/">Contagio</a>
+    <a href="../polos/">Los polos</a>
+    <a href="../politicos/">La clase política</a>
+    <a href="../codigo/">Datos y código</a>
+  </div>
+</div></nav>
+
+<main>
+
+<header class="cabecera col">
+  <p class="antetitulo">Qué se llamó el 18-O, minuto a minuto</p>
+  <h1>El nombre del evento</h1>
+  <p class="bajada">Durante los diecinueve días, <code>#ChileDespertó</code> circuló 108 veces más que la frase «estallido social». El nombre con que hoy se recuerda octubre de 2019 casi no existe en el registro de octubre de 2019.</p>
+  <p class="firma"><a href="https://github.com/Alcatruz">Daniel Alcatruz</a> · 1 de diciembre de 2026</p>
+</header>
+
+<article>
+<div class="col">
+  <p>En octubre de 2026 el Centro de Estudios Públicos publicó una genealogía de la frase «estallido social» (nota de investigación <b>C22-NI-037</b>, de Belmar, Ossa, Mascareño, Henríquez y Rozas). Su tesis: el nombre vino de un repertorio regional que llevaba cuatro décadas circulando, sobre todo como advertencia, y en Chile fue <b>una descripción externa</b> —de la prensa, los dirigentes y los columnistas— mientras quienes protestaban se autodescribían como <code>#ChileDespierta</code>.</p>
+
+  <p>Para la parte de Twitter esa nota usa el archivo de <i>trending topics</i>: las listas de los diez temas más comentados. Revisaron 2.856 listas entre octubre y noviembre de 2019 y «estallido» no aparece en ninguna. Y su nota al pie 4 declara dos límites con toda claridad: <b>no revisaron publicaciones individuales en redes sociales</b> y <b>no pudieron filtrar por hora</b>.</p>
+
+  <p>Este corpus permite las dos cosas. Son 6.119.933 publicaciones con marca de tiempo al segundo, del 11 al 29 de octubre de 2019, recolectadas mientras ocurría. Lo que sigue mira la misma pregunta desde adentro de la conversación, no desde el ranking de la plataforma.</p>
+</div>
+
+<div class="tarjetas ancho">
+  <div class="tarjeta"><div class="cifra">775.630</div><div class="cifra-pie">publicaciones con <code>#ChileDespertó</code></div></div>
+  <div class="tarjeta"><div class="cifra">7.146</div><div class="cifra-pie">con «estallido social»</div></div>
+  <div class="tarjeta"><div class="cifra">108 a 1</div><div class="cifra-pie">la razón entre ambos</div></div>
+  <div class="tarjeta"><div class="cifra">0,12%</div><div class="cifra-pie">del corpus dice «estallido social»</div></div>
+</div>
+
+<div class="col">
+  <h2>Un ranking no es una medición</h2>
+  <p>Que una palabra no entre al top-10 es compatible con que la use el 2% de la conversación: el top-10 es un umbral algorítmico y opaco, y compite contra el fútbol y la farándula. Medido adentro, «estallido social» aparece en <b>7.146 publicaciones de 6.119.933</b>, el 0,12%, y fue escrita originalmente apenas <b>650 veces</b>; el resto son retweets de esas mismas 650.</p>
+
+  <p>La comparación que importa no es contra cero sino contra los nombres que sí se usaron. Cada uno en su mejor hora: <code>#ChileDespertó</code> llegó a <b>54.972 publicaciones en una hora</b> el 19 de octubre a las 19:00; «estallido social» llegó a <b>317</b>, y recién la madrugada del 20, después del primer toque de queda. Ciento setenta y tres veces menos, en el peak de cada uno.</p>
+</div>
+
+<figure class="ancho">
+  <div class="controles">
+    <span>Escala:</span>
+    <button type="button" id="b-log" aria-pressed="true">Logarítmica</button>
+    <button type="button" id="b-lineal" aria-pressed="false">Lineal</button>
+  </div>
+  <div class="grafico"><div id="fig-horas" class="lienzo" role="img" aria-label="Publicaciones por hora de cada nombre candidato, 14 al 22 de octubre de 2019"></div></div>
+  <figcaption><b>Figura 1.</b> Publicaciones por hora, hora de Chile, del 14 al 22 de octubre. En escala logarítmica se ve que «estallido social» corre tres órdenes de magnitud por debajo de los nombres que la gente efectivamente usaba. La línea gruesa es la frase que hoy nombra el período.</figcaption>
+</figure>
+
+<div class="col">
+  <h2>El 19 de octubre, debajo de los tres hitos</h2>
+  <p>La nota del CEP fija tres marcas ese día: la cita de Bárbara Figueroa publicada a las <b>11:45</b>, la entrada de <code>#ChileDesperto</code> al top-10 a las <b>12:34</b> y su llegada al primer lugar a las <b>13:04</b>. El gráfico siguiente dibuja el volumen real en bloques de diez minutos debajo de esas tres líneas.</p>
+</div>
+
+<figure class="ancho">
+  <div class="grafico"><div id="fig-min" class="lienzo" role="img" aria-label="Publicaciones cada diez minutos, 18 y 19 de octubre, con los hitos reportados por el CEP"></div></div>
+  <figcaption><b>Figura 2.</b> Bloques de diez minutos, 18 y 19 de octubre, hora de Chile. Las líneas verticales son los hitos que reporta la nota C22-NI-037. Se ve que <code>#ChileDesperto</code> ya venía subiendo antes de entrar al top-10: el ranking registra el fenómeno con retraso, no lo detona.</figcaption>
+</figure>
+
+<div class="col">
+  <h2>Tres correcciones a la cronología</h2>
+
+  <p><b>Una.</b> La frase aparece en la conversación el <b>15 de octubre a las 13:09:56</b>, tres días antes del 18-O, en una publicación original —no un retweet— y en registro de advertencia, enganchada a <code>#EvasionMasiva</code>. No hay ningún uso anterior en el corpus: coherente con el hallazgo del CEP de que en Chile la frase no tenía arraigo.</p>
+
+  <p><b>Dos.</b> El giro de referente —de advertir un estallido futuro a nombrar el presente— ocurre el <b>18 de octubre a las 13:36:57</b>, en una publicación original de una cuenta ciudadana. Eso es unas <b>veintidós horas antes</b> de la cita de Figueroa que la nota identifica como el pivote. Y a las <b>19:06</b> de ese mismo 18 de octubre la frase ya aparece en registro declarativo en una cuenta de radio. La nota del CEP revisó <i>notas de prensa</i> publicadas hasta el 23 de octubre y no halló usos el día 18, lo que es compatible: un tuit de una radio no es una nota. Pero el cambio de referente en Twitter está completo la tarde del 18, no el 19.</p>
+
+  <p><b>Tres.</b> <code>#ChileDespierta</code> no nace la noche del 18 de octubre: su primer uso en el corpus es el <b>15 de octubre a las 11:33:58</b>, también original, también junto a <code>#EvasionMasiva</code>. Y <code>#ChileDespertó</code> tiene genealogía propia: las apariciones más antiguas que recupera el corpus son de <b>julio y agosto de 2016</b>, de las marchas No+AFP. Están acá porque alguien las retwitteó durante el estallido, no porque la recolección llegue a 2016 —y eso es justamente el dato: en octubre de 2019 los participantes reciclaron una etiqueta del movimiento contra las AFP.</p>
+
+  <div class="recuadro">
+    <p><b>Por qué no hay citas.</b> Los términos de servicio de X no permiten redistribuir el contenido de las publicaciones. En este sitio no se publican textos ni nombres de cuentas: solo series temporales, horas de aparición y marcas derivadas. Las horas que se citan arriba se pueden reproducir corriendo <code>R/21_nombres.R</code> sobre el corpus.</p>
+  </div>
+
+  <h2>Cuándo se activó cada nombre</h2>
+  <p>La tabla usa dos relojes, y la distinción es necesaria para no mentir. La <b>primera publicación en el corpus</b> es la primera vez que el término aparece dentro de la recolección, y siempre cae entre el 11 y el 29 de octubre. La <b>primera autoría recuperada</b> es la hora en que se escribió el original: para un retweet puede ser de años antes, y por eso <code>#ChileDespertó</code> llega a julio de 2016. La columna <i>ya existía</i> marca ese caso, en que la etiqueta venía de antes y fue reutilizada.</p>
+</div>
+
+<figure class="ancho">
+  <div class="tabla-envoltura alta"><table id="tabla-nombres"><thead></thead><tbody></tbody></table></div>
+  <figcaption><b>Tabla 1.</b> Volumen total, autorías originales y los dos relojes de cada término, hora de Chile. «Ya existía» indica que la autoría más antigua que recupera el corpus es anterior al 11 de octubre, o sea que la etiqueta fue reciclada y no acuñada durante el estallido.</figcaption>
+</figure>
+
+<div class="col">
+  <h2>La escala, sin escala logarítmica</h2>
+  <p>El gráfico anterior usa logaritmos para que se vean las dos cosas a la vez. Vale la pena mirarlo una vez sin ese favor.</p>
+</div>
+
+<figure class="ancho">
+  <div class="grafico"><div id="fig-totales" class="lienzo" role="img" aria-label="Publicaciones totales por término, escala lineal"></div></div>
+  <figcaption><b>Figura 3.</b> Publicaciones totales en los 19 días, escala lineal. «Estallido social» es la barra que casi no se ve.</figcaption>
+</figure>
+
+<div class="col">
+  <h2>Qué queda abierto</h2>
+  <ul class="notas">
+    <li>La clasificación entre <i>advertencia</i> y <i>constatación</i> que se menciona arriba viene de una regla léxica y de la lectura de las primeras publicaciones. Son 650 autorías originales: es un conjunto perfectamente codificable a mano, y eso es lo que corresponde hacer antes de afirmarlo en un paper.</li>
+    <li>El corpus se armó con 49 consultas y ninguna de ellas es «estallido». Eso hace que la frase sea medible sin el sesgo de su propio muestreo, pero también significa que lo medido es su uso <b>entre quienes usaban las etiquetas del evento</b>, no en todo Twitter chileno. Ver <a href="../metodo/">cómo se recolectó</a>.</li>
+    <li>El 25 de octubre está subrepresentado por la ventana de recolección, así que las series de los últimos días hay que leerlas con ese descuento.</li>
+  </ul>
+
+  <p>La nota del CEP y este corpus llegan a la misma conclusión por caminos independientes: el nombre con que se recuerda octubre de 2019 no es el nombre con que se vivió. Lo que agrega el corpus es la hora, el volumen y el hablante.</p>
+</div>
+
+<hr>
+<footer class="col">
+  <p>Fuente de referencia: Belmar, F., Ossa, J. L., Mascareño, A., Henríquez, P. A. y Rozas, J. (2026). <i>Antes del 18-O: genealogía regional de «estallido social»</i>. Nota de Investigación C22-NI-037, Centro de Estudios Públicos.</p>
+  <p>Datos recolectados en octubre de 2019. Código y tablas en <a href="https://github.com/Alcatruz/estallido-twitter-2019">github.com/Alcatruz/estallido-twitter-2019</a>.</p>
+</footer>
+</article>
+</main>
+
+<script src="../datos/nombres.js"></script>
+<script src="../sitio.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-basic-dist-min@2.35.2/plotly-basic.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  var D = window.NOM, U = window.U;
+  if (!D || !U) return;
+
+  /* toJSON con auto_unbox convierte los vectores de largo 1 en escalares,
+     así que todo lo que venga de R se normaliza a arreglo antes de usarlo. */
+  function arr(x) { return x === undefined || x === null ? [] : (Array.isArray(x) ? x : [x]); }
+  function serie(obj, k) {
+    var s = obj ? obj[k] : null;
+    return s ? { t: arr(s.t), n: arr(s.n) } : { t: [], n: [] };
+  }
+
+  var ETIQ = {
+    estallido_social: "«estallido social»",
+    estallido: "«estallido» (cualquier uso)",
+    hash_estallido: "#estallido",
+    chiledesperto: "#ChileDespertó",
+    chiledespierta: "#ChileDespierta",
+    chile_desperto: "«Chile despertó» sin etiqueta",
+    despertamos: "«despertar» / «despertamos»",
+    evasionmasiva: "#EvasiónMasiva",
+    toquedequeda: "#toquedequeda",
+    cacerolazo: "cacerolazo",
+    paronacional: "#ParoNacional",
+    renunciapinera: "#RenunciaPiñera",
+    noestamosenguerra: "#noestamosenguerra",
+    marchadelmillon: "#MarchaDelMillón",
+    guerra: "«guerra»",
+    revuelta: "«revuelta»",
+    rebelion: "«rebelión»",
+    revolucion: "«revolución»",
+    dignidad: "«dignidad»",
+    abuso: "«abuso»",
+    figueroa: "«Figueroa»"
+  };
+  function etiq(k) { return ETIQ[k] || k; }
+
+  U.tabla("#tabla-nombres", [
+    ["Término", function (f) { return etiq(f.term); }],
+    ["Publicaciones", function (f) { return U.num(f.total); }],
+    ["Originales", function (f) { return U.num(f.orig); }],
+    ["Primera publicación en el corpus", function (f) { return f.primera_pub || "—"; }],
+    ["Primera autoría recuperada", function (f) { return f.primera_aut || "—"; }],
+    ["Ya existía", function (f) { return f.antes_ventana ? "sí" : "no"; }]
+  ], arr(D.totales).slice().sort(function (a, b) {
+    return (a.primera_pub || "") < (b.primera_pub || "") ? -1 : 1;
+  }), function (f) { return f.term === "estallido_social"; });
+
+  if (!window.Plotly) return;
+  var log = true;
+
+  /* Figura 1: los seis nombres que compitieron, por hora. */
+  var SERIES = [
+    ["estallido_social", "izq", 3],
+    ["chiledesperto", "der", 1.6],
+    ["chiledespierta", "sen", 1.6],
+    ["evasionmasiva", "neutro", 1.2],
+    ["toquedequeda", "ink2", 1.2],
+    ["cacerolazo", "muted", 1.2]
+  ];
+
+  function figHoras(T) {
+    var data = SERIES.map(function (s) {
+      var x = serie(D.horas, s[0]);
+      return {
+        type: "scatter", mode: "lines", name: etiq(s[0]),
+        x: x.t, y: x.n,
+        line: { color: T[s[1]], width: s[2], shape: "spline", smoothing: 0.4 },
+        hovertemplate: "<b>%{x|%d-%b %H:%M}</b><br>" + etiq(s[0]) + ": %{y:,}<extra></extra>"
+      };
+    });
+    var layout = U.base(T, {
+      height: U.angosto("fig-horas") ? 400 : 460,
+      margin: { l: 62, r: 16, t: 58, b: 52 },
+      xaxis: U.eje(T, { type: "date", tickformat: "%d-%b", dtick: 86400000,
+                        showgrid: false, showline: true }),
+      yaxis: U.eje(T, log ? { type: "log", dtick: 1, title: "Publicaciones por hora (log)" }
+                          : { rangemode: "tozero", title: "Publicaciones por hora" })
+    });
+    Plotly.react("fig-horas", data, layout, U.CONFIG);
+  }
+
+  /* Figura 2: el 18 y 19 de octubre cada diez minutos, con los hitos del CEP. */
+  function figMin(T) {
+    var tres = [["estallido_social", "izq", 3], ["chiledesperto", "der", 1.6],
+                ["chiledespierta", "sen", 1.6]];
+    var data = tres.map(function (s) {
+      var x = serie(D.min10, s[0]);
+      return {
+        type: "scatter", mode: "lines", name: etiq(s[0]),
+        x: x.t, y: x.n,
+        line: { color: T[s[1]], width: s[2] },
+        hovertemplate: "<b>%{x|%d-%b %H:%M}</b><br>" + etiq(s[0]) + ": %{y:,}<extra></extra>"
+      };
+    });
+    var shapes = arr(D.hitos).map(function (h) {
+      return { type: "line", xref: "x", yref: "paper", x0: h.t, x1: h.t,
+               y0: 0, y1: 1, line: { color: T.muted, width: 1, dash: "dot" } };
+    });
+    var notas = arr(D.hitos).map(function (h, i) {
+      return { x: h.t, y: 1, xref: "x", yref: "paper", yanchor: "bottom",
+               yshift: 4 + 14 * (2 - i), text: h.t.slice(11) + " " + h.etiq,
+               showarrow: false, xanchor: "right", xshift: -4,
+               font: { size: 10, color: T.muted } };
+    });
+    var layout = U.base(T, {
+      height: U.angosto("fig-min") ? 420 : 470,
+      margin: { l: 62, r: 16, t: 86, b: 52 },
+      shapes: shapes, annotations: notas,
+      xaxis: U.eje(T, { type: "date", tickformat: "%d-%b %Hh", dtick: 21600000,
+                        showgrid: false, showline: true }),
+      yaxis: U.eje(T, { type: "log", dtick: 1, title: "Publicaciones por 10 min (log)" })
+    });
+    Plotly.react("fig-min", data, layout, U.CONFIG);
+  }
+
+  /* Figura 3: la escala sin logaritmos. */
+  function figTotales(T) {
+    var orden = ["evasionmasiva", "chiledesperto", "toquedequeda", "renunciapinera",
+                 "guerra", "paronacional", "cacerolazo", "chiledespierta",
+                 "revolucion", "estallido", "estallido_social", "revuelta"];
+    var por = {};
+    arr(D.totales).forEach(function (f) { por[f.term] = f; });
+    var filas = orden.filter(function (k) { return por[k]; });
+    var data = [{
+      type: "bar", orientation: "h",
+      y: filas.map(etiq),
+      x: filas.map(function (k) { return por[k].total; }),
+      marker: {
+        color: filas.map(function (k) {
+          return k === "estallido_social" ? T.izq : T.neutro;
+        })
+      },
+      text: filas.map(function (k) { return U.num(por[k].total); }),
+      textposition: "outside", cliponaxis: false,
+      hovertemplate: "%{y}<br>%{x:,} publicaciones<extra></extra>"
+    }];
+    var layout = U.base(T, {
+      height: U.angosto("fig-totales") ? 420 : 460,
+      margin: { l: 168, r: 72, t: 24, b: 48 }, bargap: 0.3,
+      xaxis: U.eje(T, { rangemode: "tozero", title: "Publicaciones en los 19 días",
+                        showgrid: true }),
+      yaxis: U.eje(T, { autorange: "reversed", showgrid: false, automargin: true })
+    });
+    Plotly.react("fig-totales", data, layout, U.CONFIG);
+  }
+
+  var bl = document.getElementById("b-lineal"), bg = document.getElementById("b-log");
+  function escala(v) {
+    log = v;
+    bg.setAttribute("aria-pressed", String(v));
+    bl.setAttribute("aria-pressed", String(!v));
+    figHoras(U.tok());
+  }
+  bg.addEventListener("click", function () { escala(true); });
+  bl.addEventListener("click", function () { escala(false); });
+
+  U.alRedibujar(function () {
+    var T = U.tok();
+    figHoras(T); figMin(T); figTotales(T);
+  });
+})();
+</script>
+</body>
+</html>
