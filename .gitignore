@@ -42,3 +42,22 @@ Thumbs.db
 
 # Ningun CSV de datos se versiona
 *.csv
+
+# Excepcion: las tablas chicas que documentan la procedencia del corpus y las
+# que el sitio necesita para reconstruirse sin el. Antes quedaban todas fuera
+# por la regla de arriba, y eso dejaba el repositorio sin la lista de las 49
+# consultas, que es justamente el documento sobre el que descansa el analisis
+# de contaminacion. Son unos 170 KB entre todas.
+!data/*.csv
+!data/externos/*.csv
+!output/tablas/*.csv
+
+# Pero no las que reproducen contenido de publicaciones o de perfiles: los
+# terminos de servicio de X no permiten redistribuirlo. Estas se regeneran
+# corriendo R/05 y R/07 sobre el corpus.
+output/tablas/18oct_corpus_com_*.csv
+output/tablas/politicos_match.csv
+output/tablas/politicos_ambiguos.csv
+
+# Configuracion local del editor
+.claude/

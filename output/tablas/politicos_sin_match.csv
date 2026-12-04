@@ -1,0 +1,54 @@
+nombre,cargo,partido,territorio,apellido,rastro,diagnostico
+José Durana Semir,senador,UDI,Arica y Parinacota,durana,0,ausente del corpus
+José Miguel Insulza Salinas,senador,PS,Arica y Parinacota,insulza,0,ausente del corpus
+Luz Ebensperger Orrego,senador,UDI,Tarapacá,ebensperger,1,revisar: hay cuentas con ese apellido y alcance
+Rafael Prohens Espinosa,senador,RN,Atacama,prohens,0,ausente del corpus
+Alejandro García-Huidobro Sanfuentes,senador,UDI,O'Higgins,huidobro,0,ausente del corpus
+Rodrigo Galilea Vial,senador,RN,Maule,galilea,0,ausente del corpus
+Jacqueline van Rysselberghe Herrera,senador,UDI,Biobío,rysselberghe,1,revisar: hay cuentas con ese apellido y alcance
+Francisco Huenchumilla Jaramillo,senador,PDC,La Araucanía,huenchumilla,0,ausente del corpus
+Ena von Baer Jahn,senador,UDI,Los Ríos,baer,2,revisar: hay cuentas con ese apellido y alcance
+Rabindranath Quinteros Lara,senador,PS,Los Lagos,quinteros,4,revisar: hay cuentas con ese apellido y alcance
+Nino Baltolu Rasera,diputado,UDI,D1,baltolu,0,ausente del corpus
+Renzo Trisotti Martínez,diputado,UDI,D2,trisotti,0,ausente del corpus
+Nicolás Noman Garrido,diputado,UDI,D4,noman,2,revisar: hay cuentas con ese apellido y alcance
+Sergio Gahona Salazar,diputado,UDI,D5,gahona,0,ausente del corpus
+Carolina Marzán Pinto,diputado,PPD,D6,marzan,0,ausente del corpus
+Daniel Verdessi Belemmi,diputado,PDC,D6,verdessi,0,ausente del corpus
+Osvaldo Urrutia Soto,diputado,UDI,D7,urrutia,7,revisar: hay cuentas con ese apellido y alcance
+Joaquín Lavín León,diputado,UDI,D8,lavin,7,revisar: hay cuentas con ese apellido y alcance
+Sebastián Keitel Bianchi,diputado,IND-EVOP,D9,keitel,0,ausente del corpus
+Sebastián Torrealba Alvarado,diputado,RN,D10,torrealba,5,revisar: hay cuentas con ese apellido y alcance
+Jorge Alessandri Vergara,diputado,UDI,D10,alessandri,0,ausente del corpus
+Catalina del Real Mihovilovic,diputado,RN,D11,real,47,revisar: hay cuentas con ese apellido y alcance
+Álvaro Carter Fernández,diputado,IND,D12,carter,2,revisar: hay cuentas con ese apellido y alcance
+Tucapel Jiménez Fuentes,diputado,PPD,D13,jimenez,26,revisar: hay cuentas con ese apellido y alcance
+Cristhian Moreira Barros,diputado,UDI,D13,moreira,3,revisar: hay cuentas con ese apellido y alcance
+Nora Cuevas Contreras,diputado,UDI,D14,cuevas,9,revisar: hay cuentas con ese apellido y alcance
+Juan Manuel Masferrer Vidal,diputado,UDI,D15,masferrer,1,revisar: hay cuentas con ese apellido y alcance
+Virginia Troncoso Hellman,diputado,IND,D16,troncoso,11,revisar: hay cuentas con ese apellido y alcance
+Cosme Mellado Pino,diputado,PR,D16,mellado,7,revisar: hay cuentas con ese apellido y alcance
+Pedro Álvarez-Salamanca Ramírez,diputado,UDI,D17,salamanca,2,revisar: hay cuentas con ese apellido y alcance
+Pablo Lorenzini Basso,diputado,IND,D17,lorenzini,2,revisar: hay cuentas con ese apellido y alcance
+Rolando Rentería Moller,diputado,UDI,D18,renteria,0,ausente del corpus
+Frank Sauerbaum Muñoz,diputado,RN,D19,sauerbaum,0,ausente del corpus
+Enrique van Rysselberghe Herrera,diputado,UDI,D20,rysselberghe,1,revisar: hay cuentas con ese apellido y alcance
+Francesca Muñoz González,diputado,RN,D20,munoz,94,revisar: hay cuentas con ese apellido y alcance
+Iván Norambuena Farías,diputado,UDI,D21,norambuena,1,revisar: hay cuentas con ese apellido y alcance
+Cristóbal Urruticoechea Ríos,diputado,PRCh,D21,urruticoechea,0,ausente del corpus
+Diego Paulsen Kehr,diputado,RN,D22,paulsen,1,revisar: hay cuentas con ese apellido y alcance
+Miguel Mellado Suazo,diputado,RN,D23,mellado,7,revisar: hay cuentas con ese apellido y alcance
+Ricardo Celis Araya,diputado,PPD,D23,celis,8,revisar: hay cuentas con ese apellido y alcance
+René Saffirio Espinoza,diputado,IND,D23,saffirio,0,ausente del corpus
+Bernardo Berger Fett,diputado,IND-RN,D24,berger,1,revisar: hay cuentas con ese apellido y alcance
+Gastón Von Mühlenbrock Zamora,diputado,UDI,D24,muhlenbrock,0,ausente del corpus
+Marcos Ilabaca Cerda,diputado,PS,D24,ilabaca,1,revisar: hay cuentas con ese apellido y alcance
+Harry Jürgensen Rundshagen,diputado,PRCh,D25,jurgensen,0,ausente del corpus
+Carlos Kuschel Silva,diputado,RN,D26,kuschel,0,ausente del corpus
+René Alinco Bustos,diputado,IND,D27,alinco,2,revisar: hay cuentas con ese apellido y alcance
+Karim Bianchi Retamales,diputado,IND-PR,D28,bianchi,1,revisar: hay cuentas con ese apellido y alcance
+Juan Andrés Fontaine Talavera,ministro-hasta-28oct,IND,Economía,fontaine,0,ausente del corpus
+Nicolás Monckeberg Díaz,ministro-hasta-28oct,RN,Trabajo,monckeberg,0,ausente del corpus
+Teodoro Ribera Neumann,ministro,RN,Relaciones Exteriores,ribera,0,ausente del corpus
+Marcela Cubillos Sigall,ministro,UDI,Educación,cubillos,4,revisar: hay cuentas con ese apellido y alcance
+Heraldo Muñoz Valenzuela,presidente-partido,PPD,PPD,munoz,94,revisar: hay cuentas con ese apellido y alcance

@@ -1,0 +1,92 @@
+columna,tipo,n_na,pct_na,n_unicos,ejemplo
+user_id,character,0,0,698343,1626218322
+status_id,character,0,0,6119933,1186702428441325569
+created_at,POSIXct/POSIXt,0,0,988133,2019-10-22 17:54:41
+screen_name,character,0,0,701325,ArmamaterChile
+text,character,0,0,755220,Mi mamá no me deja salir de la casa sin importar la hora y n
+source,character,0,0,739,Twitter for iPhone
+display_text_width,numeric,0,0,314,140
+reply_to_status_id,character,6035135,98.61,58516,1186431900379955200
+reply_to_user_id,character,6015818,98.3,30683,1157935527452119040
+reply_to_screen_name,character,6015818,98.3,30755,arrobamestee
+is_quote,logical,0,0,2,FALSE
+is_retweet,logical,0,0,2,TRUE
+favorite_count,integer,0,0,1838,0
+retweet_count,integer,0,0,6171,499
+quote_count,integer,6119933,100,1,
+reply_count,integer,6119933,100,1,
+hashtags,list,2100484,34.32,,EstoPasaEnChileً|ChileSeCansó|FuerzaChilenos|ChileBajoAtaque
+symbols,list,6119314,99.99,,doge
+urls_url,list,5767258,94.24,,twitter.com/isjopping/stat…
+urls_t.co,list,5767258,94.24,,https://t.co/L551auwpBS
+urls_expanded_url,list,5767258,94.24,,https://twitter.com/isjopping/status/1186666099041013760
+media_url,list,4854122,79.32,,http://pbs.twimg.com/ext_tw_video_thumb/1186295773543260162/
+media_t.co,list,4854122,79.32,,https://t.co/jqBs2m3rmo
+media_expanded_url,list,4854122,79.32,,https://twitter.com/kontratuiteo/status/1186296017303605248/
+media_type,list,4854122,79.32,,photo
+ext_media_url,list,4854122,79.32,,http://pbs.twimg.com/ext_tw_video_thumb/1186295773543260162/
+ext_media_t.co,list,4854122,79.32,,https://t.co/jqBs2m3rmo
+ext_media_expanded_url,list,4854122,79.32,,https://twitter.com/kontratuiteo/status/1186296017303605248/
+ext_media_type,character,6119933,100,1,
+mentions_user_id,list,581766,9.51,,2950115129
+mentions_screen_name,list,581766,9.51,,mesiaspezoa
+lang,character,0,0,49,es
+quoted_status_id,character,5991677,97.9,58856,1186666099041013760
+quoted_text,character,5991677,97.9,58832,"Constanza Santa María manipulando info en pantalla, Polo Ram"
+quoted_created_at,POSIXct/POSIXt,5991677,97.9,55949,2019-10-22 15:30:19
+quoted_source,character,5991677,97.9,176,Twitter for Android
+quoted_favorite_count,integer,5991677,97.9,10477,256
+quoted_retweet_count,integer,5991677,97.9,8418,337
+quoted_user_id,character,5991677,97.9,27510,935709139833180161
+quoted_screen_name,character,5991677,97.9,27609,isjopping
+quoted_name,character,5991677,97.9,26644,Rınα.🥀
+quoted_followers_count,integer,5991677,97.9,41538,765
+quoted_friends_count,integer,5991677,97.9,9442,528
+quoted_statuses_count,integer,5991677,97.9,38961,17547
+quoted_location,character,5991677,97.9,6891,shinee♡pulguita de mi kokoro 
+quoted_description,character,5991677,97.9,24904,bruja terapeando el alma. Acá vive mi alter ego. ♓♒♒🏳️‍🌈ㅤㅤ
+quoted_verified,logical,5991677,97.9,3,FALSE
+retweet_status_id,character,764154,12.49,339294,1186419494887022592
+retweet_text,character,764154,12.49,336522,Mi mamá no me deja salir de la casa sin importar la hora y n
+retweet_created_at,POSIXct/POSIXt,764154,12.49,246381,2019-10-21 23:10:24
+retweet_source,character,764154,12.49,234,Twitter for iPhone
+retweet_favorite_count,integer,764154,12.49,7902,810
+retweet_retweet_count,integer,764154,12.49,6171,499
+retweet_user_id,character,764154,12.49,95607,2950115129
+retweet_screen_name,character,764154,12.49,96077,mesiaspezoa
+retweet_name,character,764154,12.49,89226,Ro
+retweet_followers_count,integer,764154,12.49,46895,6676
+retweet_friends_count,integer,764154,12.49,11932,4365
+retweet_statuses_count,integer,764154,12.49,75316,3314
+retweet_location,character,764154,12.49,18783,Chile
+retweet_description,character,764154,12.49,82078,"Instagram: rociomesias ♡ 
+4º de periodismo UAI"
+retweet_verified,logical,764154,12.49,3,FALSE
+place_url,character,6077611,99.31,1962,https://api.twitter.com/1.1/geo/id/01e6f0de7086875b.json
+place_name,character,6077611,99.31,1856,Vitacura
+place_full_name,character,6077611,99.31,1914,"Vitacura, Chile"
+place_type,character,6077611,99.31,6,city
+country,character,6077611,99.31,73,Chile
+country_code,character,6077612,99.31,72,CL
+geo_coords,list,0,0,,NA|NA
+coords_coords,list,0,0,,NA|NA
+bbox_coords,list,0,0,,NA|NA|NA|NA|NA|NA|NA|NA
+status_url,character,0,0,6119933,https://twitter.com/ArmamaterChile/status/118670242844132556
+name,character,0,0,599245,👁‍🗨🔔 Miguel Morales😎
+location,character,0,0,118106,Provincia de Santiago
+description,character,0,0,513971,cumplimos 28 años apoyando a la gente con discapacidad
+url,character,4968247,81.18,126509,https://t.co/KA5kOpO30c
+protected,logical,0,0,1,FALSE
+followers_count,integer,0,0,40982,2783
+friends_count,integer,0,0,19403,2854
+listed_count,integer,0,0,2155,11
+statuses_count,integer,0,0,188314,26417
+favourites_count,integer,0,0,133811,3123
+account_created_at,POSIXct/POSIXt,0,0,696892,2013-07-27 20:25:13
+verified,logical,0,0,2,FALSE
+profile_url,character,4968247,81.18,126509,https://t.co/KA5kOpO30c
+profile_expanded_url,character,4969949,81.21,125072,http://www.armamater.cl
+account_lang,logical,6119933,100,1,
+profile_banner_url,character,1316281,21.51,541630,https://pbs.twimg.com/profile_banners/26361990/1513560720
+profile_background_url,character,1644520,26.87,21,http://abs.twimg.com/images/themes/theme1/bg.png
+profile_image_url,character,0,0,697104,http://pbs.twimg.com/profile_images/434791386651439104/k_pxp

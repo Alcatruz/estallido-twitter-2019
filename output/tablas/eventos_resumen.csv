@@ -1,0 +1,13 @@
+etiqueta,fase,tweets_por_hora,pct_antagonismo,pct_demanda,pct_original
+"""Estamos en guerra""",antes (-6h a -1h),30701,25.9,40.5,12
+"""Estamos en guerra""",durante (+/-1h),27667,27,61.7,15
+"""Estamos en guerra""",despues (+1h a +6h),8927,26.2,71.6,9.1
+Agenda social,antes (-6h a -1h),33585,44.6,26.3,14.1
+Agenda social,durante (+/-1h),46186,48.7,46.1,19.2
+Agenda social,despues (+1h a +6h),10088,48.6,58.5,10
+Cambio de gabinete,antes (-6h a -1h),3863,33.2,15.8,14.1
+Cambio de gabinete,durante (+/-1h),47118,13.7,10.3,23.6
+Cambio de gabinete,despues (+1h a +6h),20119,16.5,8.4,9.4
+Estado de emergencia,antes (-6h a -1h),59753,24.4,8.2,13.2
+Estado de emergencia,durante (+/-1h),56496,26.4,14.5,12.6
+Estado de emergencia,despues (+1h a +6h),9412,25.5,8.8,9

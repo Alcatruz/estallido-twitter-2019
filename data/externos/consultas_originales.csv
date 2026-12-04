@@ -1,0 +1,50 @@
+consulta,origen,clave
+#17oct,columna consulta,17oct
+#18Oct,columna consulta,18oct
+#19Oct,columna consulta,19oct
+#20Oct,columna consulta,20oct
+#21Oct,columna consulta,21oct
+#22Oct,columna consulta,22oct
+#AcusaciónConstitucionalPiñera,columna consulta,acusacionconstitucionalpinera
+#Apagalatele,columna consulta,apagalatele
+#CambiodeGabinete,columna consulta,cambiodegabinete
+#ChalecosAmarillos,columna consulta,chalecosamarillos
+#ChileDesperto,columna consulta,chiledesperto
+#ChileProtesta,columna consulta,chileprotesta
+#ChileProtests,columna consulta,chileprotests
+#ChileResiste,columna consulta,chileresiste
+#ChileSeCanso,columna consulta,chilesecanso
+#ChileSomosTodos,columna consulta,chilesomostodos
+#ChileViolatesHumanRights,columna consulta,chileviolateshumanrights
+#EstoNoHaTerminado,columna consulta,estonohaterminado
+#EstoPasaEnChile,columna consulta,estopasaenchile
+#EvasionMasiva,columna consulta,evasionmasiva
+#EvasionMasivaTodoElDia,columna consulta,evasionmasivatodoeldia
+#HabraConsecuencias,columna consulta,habraconsecuencias
+#LaMoneda,columna consulta,lamoneda
+#MarchaDelMillon,columna consulta,marchadelmillon
+#NosQuierenRobarHastaLaMarcha,columna consulta,nosquierenrobarhastalamarcha
+#ParoNacional,columna consulta,paronacional
+#RenunciaPiñera,columna consulta,renunciapinera
+#RenunciaPiñeraAhora,columna consulta,renunciapineraahora
+#RenunciaPiñeraCuliao,columna consulta,renunciapineraculiao
+#RenunciaPiñeractm,columna consulta,renunciapineractm
+#VayanseMilicos,columna consulta,vayansemilicos
+#YoApoyoAlPresidente,columna consulta,yoapoyoalpresidente
+#autogolpe,columna consulta,autogolpe
+#noestamosenguerra,columna consulta,noestamosenguerra
+#pazParaChile,columna consulta,pazparachile
+#toquedequeda,columna consulta,toquedequeda
+ChileEnCrisis,columna consulta,chileencrisis
+Disparos institucionales,columna consulta,disparosinstitucionales
+INDH,columna consulta,indh
+NO HAY DEBASTECIMIENTO,columna consulta,nohaydebastecimiento
+Saqueos,columna consulta,saqueos
+chadwick,columna consulta,chadwick
+congreso,columna consulta,congreso
+df_saqueos_diparos,nombre de archivo,dfsaqueosdiparos
+df_tweets,nombre de archivo,dftweets
+metro1,nombre de archivo,metro1
+metro3,nombre de archivo,metro3
+pinera_renuncia,nombre de archivo,pinerarenuncia
+veinte1,nombre de archivo,veinte1

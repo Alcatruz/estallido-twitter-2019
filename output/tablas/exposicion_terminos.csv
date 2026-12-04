@@ -1,0 +1,9 @@
+termino,es_consulta,aristas_termino,cuentas_expuestas,vecindario_activo,sobre_diagonal,exposicion_media,gini_exposicion,comunidades_con_el
+evasionmasiva,TRUE,47168,47168,50534,0.986,12.652,0.768,136
+abuso,FALSE,9193,9193,37696,0.981,0.654,0.934,34
+cacerolazo,FALSE,8711,8711,37704,0.975,0.737,0.94,39
+chiledespierta,FALSE,1897,1897,18543,0.965,0.228,0.984,16
+toquedequeda,TRUE,592,592,6185,0.975,0.193,0.995,13
+estallido_social,FALSE,381,381,5950,0.991,0.125,0.997,7
+chiledesperto,TRUE,350,350,5631,0.966,0.114,0.996,10
+apagalatele,TRUE,0,0,0,,,,0

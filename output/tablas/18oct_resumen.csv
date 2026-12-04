@@ -1,0 +1,10 @@
+metrica,valor
+tweets del dia,524528
+retweets,451195
+nodos red completa,110736
+aristas unicas,407387
+nodos tras poda,56724
+aristas tras poda,354123
+comunidades,143
+modularidad,0.505
+% RT dentro de la comunidad,78.6

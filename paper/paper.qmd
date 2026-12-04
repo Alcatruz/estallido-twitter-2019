@@ -101,10 +101,18 @@ ok   <- sum(val$en_originales)
 - **Registro irreproducible de un evento histórico.** El corpus fue recolectado
   mientras ocurría el mayor ciclo de protesta chileno desde 1990. La API de X
   ya no ofrece acceso retrospectivo a 2019 a ningún precio, de modo que estos
-  datos no pueden volver a obtenerse. La evidencia disponible indica además que
-  solo un tercio de las publicaciones de conjuntos sensibles sigue siendo
-  recuperable [@wu2024mortality], por lo que el corpus preserva contenido de
-  cuentas hoy eliminadas o suspendidas.
+  datos no pueden volver a obtenerse. A esto se suma la mortalidad selectiva de
+  las publicaciones. Küpfer [-@kupfer2024mortality] recupera una muestra de
+  hasta 10.000 publicaciones de cada uno de los 16 conjuntos de datos que
+  compartieron identificadores en siete revistas de ciencia política, y
+  encuentra que sigue accesible el 78,34% de las publicaciones de los conjuntos
+  no sensibles frente al 36,02% de los sensibles, entendiendo por sensibles los
+  que tratan desinformación, discurso de odio, violencia o bots. La cifra de
+  los conjuntos sensibles promedia solo seis estudios, de modo que conviene
+  leerla como orden de magnitud y no como tasa establecida. El corpus que se
+  presenta acá preserva contenido de cuentas hoy eliminadas o suspendidas y
+  queda del lado sensible de esa distinción, porque documenta un ciclo de
+  protesta con denuncias de violencia estatal.
 
 - **Cobertura densa y continua de diecinueve días.** El período abarca desde
   las evasiones previas hasta el cambio de gabinete, con resolución al segundo

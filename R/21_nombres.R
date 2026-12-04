@@ -35,6 +35,22 @@ TZ         <- "America/Santiago"
 # Los nombres candidatos del evento, mas los hechos puntuales que la nota
 # del CEP menciona como lo que si estaba en el top-10, mas dos marcos de
 # reclamo como referencia de escala.
+#
+# ADVERTENCIA DE CONTAMINACION. El corpus se armo con 49 consultas. La
+# frecuencia de un termino que ES una de esas consultas no mide su uso en
+# Twitter sino la intensidad con que se lo fue a buscar, asi que no es
+# comparable con la de un termino que no lo es. Los terminos marcados abajo
+# en CONSULTAS quedan en el analisis como contexto de la recoleccion, nunca
+# como denominador de una comparacion.
+#
+# Hay un segundo caso, mas sutil: un termino que no es consulta pero que
+# aparece POR CONTENCION dentro de una que si lo es. "guerra" matchea
+# dentro de "#noestamosenguerra". Antes del arreglo "guerra" sumaba 264.743
+# publicaciones con su peak de 13.150 en la misma hora en que
+# "#noestamosenguerra" llegaba a 12.248, o sea que medi el hashtag y le
+# puse otro nombre. Para esos casos se borra la consulta del texto antes de
+# buscar el termino, lo que deja los usos genuinos de la palabra y descarta
+# los que son solo la etiqueta.
 TERMINOS <- list(
   estallido_social  = "estallido social",
   estallido         = "estallido",
@@ -46,7 +62,7 @@ TERMINOS <- list(
   revuelta          = "revuelta",
   rebelion          = "rebeli[oó]n",
   revolucion        = "revoluci[oó]n",
-  guerra            = "guerra",
+  guerra            = "guerra",          # se busca sobre txt sin el hashtag
   noestamosenguerra = "#noestamosenguerra",
   evasionmasiva     = "#evasi[oó]nmasiva",
   paronacional      = "#paronacional",
@@ -58,6 +74,18 @@ TERMINOS <- list(
   dignidad          = "dignidad",
   abuso             = "abuso|abusiv"
 )
+
+# Terminos que son una de las 49 consultas de la recoleccion. Su volumen es
+# un artefacto del muestreo. Se informan, no se comparan.
+CONSULTAS <- c("chiledesperto", "noestamosenguerra", "evasionmasiva",
+               "paronacional", "renunciapinera", "toquedequeda",
+               "marchadelmillon")
+
+# Terminos que no son consulta pero que una consulta contiene como
+# subcadena. Para cada uno, la consulta que hay que borrar del texto antes
+# de buscarlo. Se verifico el resto de los 21 terminos contra las 49
+# consultas de data/externos/consultas_originales.csv y no hay otros casos.
+CONTENIDOS <- list(guerra = "#noestamosenguerra")
 
 # Hitos que reporta la nota del CEP, para dibujar la curva real debajo de
 # ellos. Hora de Chile.
@@ -101,8 +129,14 @@ barrer <- function() {
 
   for (k in seq_along(TERMINOS)) {
     nm <- names(TERMINOS)[k]
-    i  <- grepl(TERMINOS[[nm]], d$txt, perl = TRUE)
-    message(sprintf("  %-18s %9d", nm, sum(i)))
+    # Si una consulta contiene al termino como subcadena, se la borra del
+    # texto primero: lo que queda son los usos de la palabra que no son la
+    # etiqueta con que se recolecto.
+    tx <- if (!is.null(CONTENIDOS[[nm]]))
+            gsub(CONTENIDOS[[nm]], " ", d$txt, fixed = TRUE) else d$txt
+    i  <- grepl(TERMINOS[[nm]], tx, perl = TRUE)
+    message(sprintf("  %-18s %9d%s", nm, sum(i),
+                    if (nm %in% CONSULTAS) "   (es consulta)" else ""))
     if (!any(i)) next
     sub <- d[i, .(ts_pub, ts_aut, is_retweet, autor)]
 
@@ -195,7 +229,8 @@ ES <- list(
   totales = lapply(seq_len(nrow(primer)), function(i) with(primer[i], list(
     term = termino, total = total, orig = orig,
     primera_pub = primera_pub_cl, primera_aut = primera_cl,
-    antes_ventana = antes_ventana, primera_rt = primera_rt))),
+    antes_ventana = antes_ventana, primera_rt = primera_rt,
+    consulta = termino %in% CONSULTAS))),
   hitos = lapply(seq_len(nrow(HITOS_CEP)), function(i) with(HITOS_CEP[i], list(
     t = t, etiq = etiq, fuente = fuente))),
   n_corpus = 6119933L
@@ -208,5 +243,12 @@ writeLines(c("// Generado por R/21_nombres.R -- no editar a mano.",
            RUTA_JS, useBytes = TRUE)
 
 message("\nEscrito: ", RUTA_JS, " (", file.size(RUTA_JS), " bytes)")
-print(primer[order(primera_pub),
-             .(termino, total, orig, primera_pub_cl, primera_cl, antes_ventana)])
+primer[, consulta := termino %in% CONSULTAS]
+print(primer[order(-total),
+             .(termino, consulta, total, orig, primera_pub_cl, antes_ventana)])
+
+# La comparacion que vale: solo entre terminos que no son consulta.
+cat("
+Solo terminos que NO son consulta, por volumen:
+")
+print(primer[consulta == FALSE][order(-total), .(termino, total, orig)])

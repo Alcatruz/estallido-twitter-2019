@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El nombre del evento</title>
-<meta name="description" content="Cuándo se activó cada nombre del 18-O, al minuto: #ChileDespertó circuló 108 veces más que «estallido social» durante los 19 días.">
+<meta name="description" content="Cuándo se activó cada nombre del 18-O, al minuto: «estallido social» es el undécimo de catorce nombres medibles, y catorce veces menos frecuente que #ChileDespierta.">
 <meta name="author" content="Daniel Alcatruz">
 <meta property="og:title" content="El nombre del evento">
 <meta property="og:description" content="Cuándo se activó cada nombre del 18-O, al minuto, dentro de la conversación y no en el top-10.">
@@ -32,7 +32,7 @@
 <header class="cabecera col">
   <p class="antetitulo">Qué se llamó el 18-O, minuto a minuto</p>
   <h1>El nombre del evento</h1>
-  <p class="bajada">Durante los diecinueve días, <code>#ChileDespertó</code> circuló 108 veces más que la frase «estallido social». El nombre con que hoy se recuerda octubre de 2019 casi no existe en el registro de octubre de 2019.</p>
+  <p class="bajada">Durante los diecinueve días <code>#ChileDespierta</code> circuló <b>catorce veces más</b> que la frase «estallido social», y la frase quedó undécima entre los catorce nombres que este corpus puede medir sin sesgo. El nombre con que hoy se recuerda octubre de 2019 apenas existe en el registro de octubre de 2019.</p>
   <p class="firma"><a href="https://github.com/Alcatruz">Daniel Alcatruz</a> · 1 de diciembre de 2026</p>
 </header>
 
@@ -46,17 +46,24 @@
 </div>
 
 <div class="tarjetas ancho">
-  <div class="tarjeta"><div class="cifra">775.630</div><div class="cifra-pie">publicaciones con <code>#ChileDespertó</code></div></div>
+  <div class="tarjeta"><div class="cifra">102.624</div><div class="cifra-pie">publicaciones con <code>#ChileDespierta</code></div></div>
   <div class="tarjeta"><div class="cifra">7.146</div><div class="cifra-pie">con «estallido social»</div></div>
-  <div class="tarjeta"><div class="cifra">108 a 1</div><div class="cifra-pie">la razón entre ambos</div></div>
-  <div class="tarjeta"><div class="cifra">0,12%</div><div class="cifra-pie">del corpus dice «estallido social»</div></div>
+  <div class="tarjeta"><div class="cifra">14 a 1</div><div class="cifra-pie">la razón entre ambos</div></div>
+  <div class="tarjeta"><div class="cifra">11 de 14</div><div class="cifra-pie">el puesto de «estallido social» entre los nombres medibles</div></div>
 </div>
 
 <div class="col">
   <h2>Un ranking no es una medición</h2>
   <p>Que una palabra no entre al top-10 es compatible con que la use el 2% de la conversación: el top-10 es un umbral algorítmico y opaco, y compite contra el fútbol y la farándula. Medido adentro, «estallido social» aparece en <b>7.146 publicaciones de 6.119.933</b>, el 0,12%, y fue escrita originalmente apenas <b>650 veces</b>; el resto son retweets de esas mismas 650.</p>
 
-  <p>La comparación que importa no es contra cero sino contra los nombres que sí se usaron. Cada uno en su mejor hora: <code>#ChileDespertó</code> llegó a <b>54.972 publicaciones en una hora</b> el 19 de octubre a las 19:00; «estallido social» llegó a <b>317</b>, y recién la madrugada del 20, después del primer toque de queda. Ciento setenta y tres veces menos, en el peak de cada uno.</p>
+  <div class="recuadro">
+    <p><b>Qué se puede comparar con qué.</b> El corpus se armó con 49 consultas. La frecuencia de un término que <i>es</i> una de esas consultas no mide cuánto se usó, sino con cuánta intensidad se lo fue a buscar, así que no es comparable con la de un término que no lo es. Siete de los veintiún términos de esta página son consultas, <code>#ChileDespertó</code> entre ellos. En las comparaciones de volumen quedan fuera, y en la tabla van marcados.</p>
+    <p>Hay un segundo caso, más difícil de ver. Un término que no es consulta puede aparecer <i>contenido</i> dentro de una que sí lo es: «guerra» calza dentro de <code>#NoEstamosEnGuerra</code>. Antes de corregirlo, «guerra» sumaba 264.743 publicaciones y su peak caía en la misma hora que el del hashtag, o sea que la serie medía la etiqueta con otro nombre. Borrando la consulta del texto antes de buscar la palabra quedan <b>129.939</b>, la mitad. Se revisaron los veintiún términos contra las 49 consultas y es el único caso.</p>
+  </div>
+
+  <p>Hecha esa limpieza, la comparación que importa no es contra cero sino contra los nombres que sí se usaron y que sí son medibles. La más directa es contra <code>#ChileDespierta</code>, que no es consulta y que es justamente la autodescripción que identifica la nota del CEP: <b>102.624 publicaciones contra 7.146</b>, catorce a uno. La razón se sostiene al mirar el mejor momento de cada uno en vez del total: <code>#ChileDespierta</code> llegó a <b>4.707 publicaciones en una hora</b>, a medianoche del 19 de octubre, y «estallido social» a <b>317</b>, recién la madrugada del 20, después del primer toque de queda. Catorce veces y media menos. Dos cálculos independientes dan el mismo orden de magnitud.</p>
+
+  <p>Y mirada contra todo el vocabulario medible, la frase no es rara: es corriente. Entre los catorce términos que no son consulta, «estallido social» queda <b>undécima</b>, debajo de «guerra», «cacerolazo», «abuso», <code>#ChileDespierta</code>, «revolución», «dignidad», «Chile despertó» sin etiqueta, «despertar», «estallido» a secas y «rebelión». Solo le siguen «revuelta», <code>#estallido</code> y «Figueroa».</p>
 </div>
 
 <figure class="ancho">
@@ -66,7 +73,7 @@
     <button type="button" id="b-lineal" aria-pressed="false">Lineal</button>
   </div>
   <div class="grafico"><div id="fig-horas" class="lienzo" role="img" aria-label="Publicaciones por hora de cada nombre candidato, 14 al 22 de octubre de 2019"></div></div>
-  <figcaption><b>Figura 1.</b> Publicaciones por hora, hora de Chile, del 14 al 22 de octubre. En escala logarítmica se ve que «estallido social» corre tres órdenes de magnitud por debajo de los nombres que la gente efectivamente usaba. La línea gruesa es la frase que hoy nombra el período.</figcaption>
+  <figcaption><b>Figura 1.</b> Publicaciones por hora, hora de Chile, del 14 al 22 de octubre. La línea gruesa es la frase que hoy nombra el período. Las otras cuatro son términos que no están entre las 49 consultas, así que su volumen es comparable con el de ella. <code>#ChileDespertó</code> va punteada y marcada con † porque sí es consulta: se dibuja como referencia del tamaño de la conversación, no como término de comparación.</figcaption>
 </figure>
 
 <div class="col">
@@ -76,7 +83,7 @@
 
 <figure class="ancho">
   <div class="grafico"><div id="fig-min" class="lienzo" role="img" aria-label="Publicaciones cada diez minutos, 18 y 19 de octubre, con los hitos reportados por el CEP"></div></div>
-  <figcaption><b>Figura 2.</b> Bloques de diez minutos, 18 y 19 de octubre, hora de Chile. Las líneas verticales son los hitos que reporta la nota C22-NI-037. Se ve que <code>#ChileDesperto</code> ya venía subiendo antes de entrar al top-10: el ranking registra el fenómeno con retraso, no lo detona.</figcaption>
+  <figcaption><b>Figura 2.</b> Bloques de diez minutos, 18 y 19 de octubre, hora de Chile. Las líneas verticales son los hitos que reporta la nota C22-NI-037. Se ve que <code>#ChileDespertó</code> ya venía subiendo antes de entrar al top-10: el ranking registra el fenómeno con retraso, no lo detona. Acá la etiqueta aparece aunque sea consulta, porque lo que se mira es la forma de la curva en el tiempo y no su nivel.</figcaption>
 </figure>
 
 <div class="col">
@@ -98,17 +105,17 @@
 
 <figure class="ancho">
   <div class="tabla-envoltura alta"><table id="tabla-nombres"><thead></thead><tbody></tbody></table></div>
-  <figcaption><b>Tabla 1.</b> Volumen total, autorías originales y los dos relojes de cada término, hora de Chile. «Ya existía» indica que la autoría más antigua que recupera el corpus es anterior al 11 de octubre, o sea que la etiqueta fue reciclada y no acuñada durante el estallido.</figcaption>
+  <figcaption><b>Tabla 1.</b> Volumen total, autorías originales y los dos relojes de cada término, hora de Chile. «Ya existía» indica que la autoría más antigua que recupera el corpus es anterior al 11 de octubre, o sea que el término fue reciclado y no acuñado durante el estallido. «Consulta» marca los siete términos que son una de las 49 consultas de la recolección: su volumen mide el muestreo y no se compara con el resto.</figcaption>
 </figure>
 
 <div class="col">
   <h2>La escala, sin escala logarítmica</h2>
-  <p>El gráfico anterior usa logaritmos para que se vean las dos cosas a la vez. Vale la pena mirarlo una vez sin ese favor.</p>
+  <p>El gráfico anterior usa logaritmos para que se vean las dos cosas a la vez. Vale la pena mirarlo una vez sin ese favor. Van solo los catorce términos que no son consulta, que son los que se pueden poner en la misma barra.</p>
 </div>
 
 <figure class="ancho">
   <div class="grafico"><div id="fig-totales" class="lienzo" role="img" aria-label="Publicaciones totales por término, escala lineal"></div></div>
-  <figcaption><b>Figura 3.</b> Publicaciones totales en los 19 días, escala lineal. «Estallido social» es la barra que casi no se ve.</figcaption>
+  <figcaption><b>Figura 3.</b> Publicaciones totales en los 19 días, escala lineal, solo los catorce términos que no están entre las 49 consultas. «Estallido social» queda undécima. Los siete términos que sí son consulta quedan fuera a propósito: su altura mediría la recolección y aplastaría la escala del resto.</figcaption>
 </figure>
 
 <div class="col">
@@ -116,6 +123,7 @@
   <ul class="notas">
     <li>La clasificación entre <i>advertencia</i> y <i>constatación</i> que se menciona arriba viene de una regla léxica y de la lectura de las primeras publicaciones. Son 650 autorías originales: es un conjunto perfectamente codificable a mano, y eso es lo que corresponde hacer antes de afirmarlo en un paper.</li>
     <li>El corpus se armó con 49 consultas y ninguna de ellas es «estallido». Eso hace que la frase sea medible sin el sesgo de su propio muestreo, pero también significa que lo medido es su uso <b>entre quienes usaban las etiquetas del evento</b>, no en todo Twitter chileno. Ver <a href="../metodo/">cómo se recolectó</a>.</li>
+    <li>Ese mismo condicionamiento afecta a todos los términos que no son consulta, incluido <code>#ChileDespierta</code>: aparecen en el corpus solo cuando acompañan a alguna de las 49 consultas, así que sus volúmenes son <b>pisos</b>, no totales. La razón de catorce a uno es comparable porque los dos términos están condicionados igual, pero las dos cifras por separado subestiman el uso real.</li>
     <li>El 25 de octubre está subrepresentado por la ventana de recolección, así que las series de los últimos días hay que leerlas con ese descuento.</li>
   </ul>
 
@@ -170,10 +178,29 @@
     abuso: "«abuso»",
     figueroa: "«Figueroa»"
   };
-  function etiq(k) { return ETIQ[k] || k; }
+  /* Los siete terminos que son una de las 49 consultas de la recoleccion.
+     Su volumen mide el muestreo, no el uso, asi que van marcados con daga y
+     quedan fuera de toda comparacion de volumen. La marca viene del propio
+     R/21_nombres.R; la lista de respaldo es para que la pagina no mienta si
+     alguien abre un nombres.js viejo. */
+  var ES_CONSULTA = (function () {
+    var m = {}, hay = false;
+    arr(D.totales).forEach(function (f) {
+      if (typeof f.consulta === "boolean") { m[f.term] = f.consulta; hay = true; }
+    });
+    if (hay) return m;
+    ["chiledesperto", "noestamosenguerra", "evasionmasiva", "paronacional",
+     "renunciapinera", "toquedequeda", "marchadelmillon"].forEach(function (k) {
+      m[k] = true;
+    });
+    return m;
+  })();
+  function consulta(k) { return !!ES_CONSULTA[k]; }
+  function etiq(k) { return (ETIQ[k] || k) + (consulta(k) ? " †" : ""); }
 
   U.tabla("#tabla-nombres", [
     ["Término", function (f) { return etiq(f.term); }],
+    ["Consulta", function (f) { return consulta(f.term) ? "sí" : "no"; }],
     ["Publicaciones", function (f) { return U.num(f.total); }],
     ["Originales", function (f) { return U.num(f.orig); }],
     ["Primera publicación en el corpus", function (f) { return f.primera_pub || "—"; }],
@@ -186,24 +213,30 @@
   if (!window.Plotly) return;
   var log = true;
 
-  /* Figura 1: los seis nombres que compitieron, por hora. */
+  /* Figura 1: los nombres que compitieron, por hora. Salvo #ChileDesperto,
+     que va punteada como referencia de escala, todas las series son terminos
+     que NO estan entre las 49 consultas, de modo que sus niveles se pueden
+     leer uno contra otro. */
   var SERIES = [
     ["estallido_social", "izq", 3],
-    ["chiledesperto", "der", 1.6],
-    ["chiledespierta", "sen", 1.6],
-    ["evasionmasiva", "neutro", 1.2],
-    ["toquedequeda", "ink2", 1.2],
-    ["cacerolazo", "muted", 1.2]
+    ["chiledespierta", "sen", 1.8],
+    ["guerra", "neutro", 1.2],
+    ["cacerolazo", "muted", 1.2],
+    ["abuso", "ink2", 1.2],
+    ["chiledesperto", "der", 1.4]
   ];
 
   function figHoras(T) {
     var data = SERIES.map(function (s) {
       var x = serie(D.horas, s[0]);
+      var q = consulta(s[0]);
       return {
         type: "scatter", mode: "lines", name: etiq(s[0]),
         x: x.t, y: x.n,
-        line: { color: T[s[1]], width: s[2], shape: "spline", smoothing: 0.4 },
-        hovertemplate: "<b>%{x|%d-%b %H:%M}</b><br>" + etiq(s[0]) + ": %{y:,}<extra></extra>"
+        line: { color: T[s[1]], width: s[2], shape: "spline", smoothing: 0.4,
+                dash: q ? "dot" : "solid" },
+        hovertemplate: "<b>%{x|%d-%b %H:%M}</b><br>" + etiq(s[0]) +
+                       ": %{y:,}" + (q ? "<br><i>es consulta</i>" : "") + "<extra></extra>"
       };
     });
     var layout = U.base(T, {
@@ -223,11 +256,13 @@
                 ["chiledespierta", "sen", 1.6]];
     var data = tres.map(function (s) {
       var x = serie(D.min10, s[0]);
+      var q = consulta(s[0]);
       return {
         type: "scatter", mode: "lines", name: etiq(s[0]),
         x: x.t, y: x.n,
-        line: { color: T[s[1]], width: s[2] },
-        hovertemplate: "<b>%{x|%d-%b %H:%M}</b><br>" + etiq(s[0]) + ": %{y:,}<extra></extra>"
+        line: { color: T[s[1]], width: s[2], dash: q ? "dot" : "solid" },
+        hovertemplate: "<b>%{x|%d-%b %H:%M}</b><br>" + etiq(s[0]) +
+                       ": %{y:,}" + (q ? "<br><i>es consulta</i>" : "") + "<extra></extra>"
       };
     });
     var shapes = arr(D.hitos).map(function (h) {
@@ -251,14 +286,16 @@
     Plotly.react("fig-min", data, layout, U.CONFIG);
   }
 
-  /* Figura 3: la escala sin logaritmos. */
+  /* Figura 3: la escala sin logaritmos, y solo con lo que es comparable.
+     Los terminos que son consulta quedan fuera: su altura mediria la
+     recoleccion y aplastaria la escala del resto. */
   function figTotales(T) {
-    var orden = ["evasionmasiva", "chiledesperto", "toquedequeda", "renunciapinera",
-                 "guerra", "paronacional", "cacerolazo", "chiledespierta",
-                 "revolucion", "estallido", "estallido_social", "revuelta"];
     var por = {};
     arr(D.totales).forEach(function (f) { por[f.term] = f; });
-    var filas = orden.filter(function (k) { return por[k]; });
+    var filas = arr(D.totales)
+      .filter(function (f) { return !consulta(f.term); })
+      .sort(function (a, b) { return b.total - a.total; })
+      .map(function (f) { return f.term; });
     var data = [{
       type: "bar", orientation: "h",
       y: filas.map(etiq),
@@ -273,8 +310,8 @@
       hovertemplate: "%{y}<br>%{x:,} publicaciones<extra></extra>"
     }];
     var layout = U.base(T, {
-      height: U.angosto("fig-totales") ? 420 : 460,
-      margin: { l: 168, r: 72, t: 24, b: 48 }, bargap: 0.3,
+      height: U.angosto("fig-totales") ? 520 : 560,
+      margin: { l: 200, r: 76, t: 24, b: 48 }, bargap: 0.28,
       xaxis: U.eje(T, { rangemode: "tozero", title: "Publicaciones en los 19 días",
                         showgrid: true }),
       yaxis: U.eje(T, { autorange: "reversed", showgrid: false, automargin: true })
