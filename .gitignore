@@ -58,6 +58,9 @@ Thumbs.db
 output/tablas/18oct_corpus_com_*.csv
 output/tablas/politicos_match.csv
 output/tablas/politicos_ambiguos.csv
+output/tablas/diputados_bio_auditoria.csv
+
+output/tablas/estructura_ejemplos.csv
 
 # Configuracion local del editor
 .claude/

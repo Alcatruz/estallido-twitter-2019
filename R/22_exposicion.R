@@ -224,10 +224,12 @@ COM_FUERA <- c(1, 2, 8)
 
 # Los nombres salen del perfil de R/03 (output/tablas/18oct_perfil_comunidades.csv),
 # por composicion geografica y por las cuentas mas amplificadas de cada una.
-NOMBRE_COM <- c("1" = "venezolana estatal", "2" = "venezolana de medios",
-                "5" = "prensa y comentaristas", "6" = "fandom mixto",
-                "7" = "fandom K-pop", "8" = "venezolana militar",
-                "10" = "ciudadana chilena", "11" = "ciudadana chilena (2)")
+# Los nombres son los mismos del paper (tabla del indice de contaminacion),
+# para que las dos salidas no se contradigan.
+NOMBRE_COM <- c("1" = "Medios estatales (VE)", "2" = "Medios opositores (VE)",
+                "5" = "Prensa chilena", "6" = "Mixta",
+                "7" = "Fandom K-pop (CL)", "8" = "Guardia Nac. Bolivariana (VE)",
+                "10" = "Núcleo político (CL)", "11" = "Ciudadana (CL)")
 
 tam_c <- nod[, .(cuentas = .N), by = comunidad]
 grandes <- tam_c[cuentas >= 500][order(-cuentas)]$comunidad
@@ -334,8 +336,22 @@ message(sprintf("Red para el ERGM: %d nodos, %d aristas, densidad %.4f",
                 network::network.size(net), network::network.edgecount(net),
                 network::network.density(net)))
 
-ctrl <- control.ergm(MCMC.burnin = 20000, MCMC.interval = 2000,
-                     MCMLE.maxit = 40, parallel = 0, seed = SEMILLA)
+# Los modelos 1 y 2 no tienen terminos dependientes entre diadas, de modo que
+# la pseudoverosimilitud coincide con la verosimilitud y se resuelven al
+# instante. El 3 si la tiene y va por MCMC.
+#
+# NOTA SOBRE LA ESPECIFICACION. El primer intento llevaba gwesp y gwdsp
+# juntos, como el modelo 5 del curso. Sobre esta red no converge: a las dos
+# horas seguia en la iteracion 10 de 40, con pasos de 0,1 y mejoras de dos
+# puntos de log-verosimilitud, que es el comportamiento tipico de un modelo
+# cerca de la degeneracion. Los dos terminos compiten por la misma senal de
+# clausura en una proyeccion donde los triangulos son abundantes por
+# construccion, porque dos cuentas con audiencia compartida tienden a
+# compartirla tambien con una tercera. Se deja gwesp solo, con decaimiento
+# fijo, que es la forma estable del mismo control.
+ctrl <- control.ergm(MCMC.burnin = 50000, MCMC.interval = 4000,
+                     MCMC.samplesize = 4000, MCMLE.maxit = 25,
+                     parallel = 0, seed = SEMILLA)
 
 ajustar <- function(f, etiqueta) {
   if (saltar_ergm) return(NULL)
@@ -359,11 +375,12 @@ m2 <- ajustar(net ~ edges + nodecov("laud") + nodefactor("clase") +
                 nodematch("com_f", diff = TRUE) + nodematch("clase"),
               "2. + homofilia")
 
-# Modelo 3: con clausura triadica. Si la homofilia sobrevive aca, no es un
-# artefacto de que los triangulos cierren solos.
+# Modelo 3: con clausura triadica. La pregunta es si la homofilia de comunidad
+# sobrevive al control, o si lo que parecia homofilia era solo que los
+# triangulos cierran solos.
 m3 <- ajustar(net ~ edges + nodecov("laud") + nodefactor("clase") +
                 nodematch("com_f", diff = TRUE) + nodematch("clase") +
-                gwesp(0.25, fixed = TRUE) + gwdsp(0.25, fixed = TRUE),
+                gwesp(0.25, fixed = TRUE),
               "3. + clausura triadica")
 
 mods <- Filter(Negate(is.null), list(m1, m2, m3))

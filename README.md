@@ -34,6 +34,8 @@ estallido_data/
 |  +- 19_nucleo_red.R        nucleo legible por audiencia compartida
 |  +- 20_sitio.R             datos del sitio (docs/datos/*.js)
 |  +- 21_nombres.R          el nombre del evento al minuto (docs/datos/nombres.js)
+|  +- 22_exposicion.R       donde vive cada termino en la red, y un ERGM
+|  +- 23_subconjuntos.R     la familia de cortes del corpus y su validacion
 +- scripts/
 |  +- bajar_resenas_bcn.py   descarga las resenas BCN y extrae la cuenta de X
 |  +- wikidata_diputados.rq  consulta SPARQL de diputados con usuario de X
@@ -58,8 +60,13 @@ estallido_data/
 Son paginas HTML escritas a mano en `docs/`, que GitHub Pages sirve desde
 `main` con la carpeta `/docs`. Los graficos son Plotly y leen los datos de
 `docs/datos/datos.js` y `docs/datos/red.js`, que genera `R/20_sitio.R` desde
-las tablas de `output/tablas` y `data`. Esas tablas no están en el repositorio,
-pero con ellas **el sitio se reconstruye sin el corpus**.
+las tablas de `output/tablas` y `data`. Esas tablas **si estan en el
+repositorio**, de modo que el sitio se reconstruye sin el corpus.
+
+Quedan fuera las que reproducen contenido que los terminos de servicio de X
+no permiten redistribuir: `output/tablas/18oct_corpus_com_*.csv`, que son
+textos de publicaciones, y `politicos_match.csv` y `politicos_ambiguos.csv`,
+que llevan la biografia del perfil. Se regeneran con `R/05` y `R/07`.
 
 La excepcion es `docs/datos/nombres.js`, que genera `R/21_nombres.R` barriendo
 el corpus completo al minuto, porque la pagina del nombre necesita resolucion
@@ -69,6 +76,26 @@ modo que rearmar la pagina no vuelve a leer los 7,6 GB; para repetirlo desde
 cero, correrlo con `options(nombres.rebarrer = TRUE)`. Ese cache tampoco se
 versiona, asi que esa pagina si requiere el corpus; el `nombres.js` ya
 generado esta en el repo y el sitio se sirve igual.
+
+## Dos advertencias de medicion
+
+**Contaminacion por consulta.** El corpus se armo con 49 consultas. La
+frecuencia de un termino que *es* una de esas consultas mide con cuanta
+intensidad se lo fue a buscar, no cuanto se uso, asi que no es comparable con
+la de un termino que no lo es. `R/21_nombres.R` marca cuales son cuales en
+`CONSULTAS` y el sitio los deja fuera de toda comparacion de volumen.
+
+**Contaminacion por contencion.** Un termino que no es consulta puede aparecer
+dentro de una que si lo es. "guerra" calza dentro de `#NoEstamosEnGuerra`, y
+antes de corregirlo sumaba 264.743 publicaciones con su peak en la misma hora
+que el hashtag. La correccion borra la consulta del texto antes de buscar el
+termino y deja 129.939. Esta en `CONTENIDOS` de `R/21`; se revisaron los
+veintiun terminos contra las 49 consultas y es el unico caso. Cualquier
+termino nuevo hay que revisarlo igual.
+
+La advertencia no alcanza a `R/22_exposicion.R`, que mide otra cosa:
+condicional en que el termino aparezca, en que parte de la red aparece. La
+consulta determina cuantas filas hay, no en que vecindario caen.
 
 Para verlo en local basta servir la carpeta:
 

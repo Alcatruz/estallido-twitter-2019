@@ -117,7 +117,7 @@ ok   <- sum(val$en_originales)
 - **Cobertura densa y continua de diecinueve días.** El período abarca desde
   las evasiones previas hasta el cambio de gabinete, con resolución al segundo
   y sin interrupciones de recolección, lo que permite estudios de dinámica
-  temporal fina —difusión, latencia de amplificación, estudios de evento— que
+  temporal fina (difusión, latencia de amplificación, estudios de evento) que
   los conjuntos de corte transversal no admiten.
 
 - **Red de retweets reconstruible día a día.** Se entrega la lista de aristas
@@ -150,7 +150,8 @@ Metropolitana, se produjo la mayor manifestación registrada en el país y el
 gobierno reemplazó a ocho ministros.
 
 La conversación digital asociada fue intensa y breve. Su registro depende
-enteramente de recolecciones realizadas en el momento: las restricciones
+enteramente de recolecciones realizadas en el momento, porque las
+restricciones
 posteriores de la plataforma impiden reconstruir retrospectivamente lo que se
 publicó en esas semanas. El conjunto que aquí se describe fue recolectado por
 el autor entre el 17 y el 29 de octubre de 2019, con una cadencia diaria y una
@@ -173,14 +174,14 @@ kable(comp, align = "lrr", booktabs = TRUE)
 
 El corpus contiene `r fmt(tot)` publicaciones con identificador único, emitidas
 por 701.325 cuentas. La distinción entre publicaciones y textos es relevante
-para definir denominadores: solo 764.154 publicaciones (`r pc(100*764154/tot)`)
+para definir denominadores, porque solo 764.154 publicaciones (`r pc(100*764154/tot)`)
 fueron compuestas por su emisor, y los textos distintos son 755.220. De las
 701.325 cuentas, 178.474 escribieron contenido propio; las restantes aparecen
 exclusivamente amplificando o siendo amplificadas.
 
 Los análisis de difusión deben usar como denominador las `r fmt(tot)`
 publicaciones, pues cada retweet es un evento de propagación. Los análisis de
-discurso deben usar los 755.220 textos: de lo contrario, una publicación con
+discurso deben usar los 755.220 textos. De lo contrario, una publicación con
 5.000 retweets pondera 5.000 veces.
 
 ## Cobertura temporal
@@ -191,13 +192,15 @@ El período cubierto va del 11 al 29 de octubre de 2019. El máximo diario no
 corresponde al 18 de octubre sino al 19, con 1.096.576 publicaciones. La
 proporción de retweets permanece entre `r pc(min(dia$pct_rt))` y
 `r pc(max(dia$pct_rt))` durante todo el período, pese a que el volumen diario
-varía por un factor superior a 300: la estructura de participación no cambia
+varía por un factor superior a 300, y aun así la estructura de participación
+no cambia
 con la intensidad del evento.
 
 ## Variables
 
 El conjunto derivado incluye, además de los campos estándar de la API,
-anotaciones propias: `consulta` (término por el que ingresó cada publicación),
+anotaciones propias, que son `consulta` (término por el que ingresó cada
+publicación),
 `comunidad_18oct`, `clase_cuenta` (política, medio o ciudadana),
 `es_cargo_publico` y `partido`, `latencia_retweet_min` y `solo_hashtag_fecha`
 (indicador de contaminación a nivel de publicación).
@@ -230,12 +233,13 @@ semana y que se documenta en la @sec-limitaciones.
 ## Composición del corpus por consulta {#sec-composicion}
 
 Las consultas no aportan en partes iguales. Diez de ellas explican más de la
-mitad del material y la distribución decae de forma continua: `#ChileDesperto`
+mitad del material y la distribución decae de forma continua. `#ChileDesperto`
 aporta 658.153 publicaciones y `#HabraConsecuencias`, 61.
 
 ![Composición del corpus por término. (a) Cobertura acumulada al añadir términos en orden de aporte. (b) Los dieciocho de mayor contribución individual.](fig/fig2_consulta.pdf){#fig-consulta width=100%}
 
-Conocer esta distribución importa para el uso: un análisis restringido a los
+Conocer esta distribución importa para el uso, porque un análisis restringido
+a los
 términos de consigna cubre una porción distinta del corpus que uno que incluya
 los hashtags de fecha, y la @sec-contaminacion muestra que esa diferencia no es
 solo de volumen sino de contenido.
@@ -243,25 +247,58 @@ solo de volumen sino de contenido.
 ### Verificación de la documentación {.unnumbered}
 
 Para comprobar que la lista de consultas declarada es completa y consistente
-con el material efectivamente recolectado se aplicó un contraste independiente:
-se extrajeron los hashtags de las `r fmt(tot)` publicaciones y se resolvió una
-cobertura glotona —en cada paso, el hashtag presente en más publicaciones aún
-no cubiertas— sin consultar la lista declarada. De los cuarenta términos así
+con el material efectivamente recolectado se aplicó un contraste independiente.
+Se extrajeron los hashtags de las `r fmt(tot)` publicaciones y se resolvió una
+cobertura glotona, que en cada paso toma el hashtag presente en más
+publicaciones aún no cubiertas, sin consultar la lista declarada. De los cuarenta términos así
 obtenidos, `r ok` corresponden a consultas efectivas y explican el 87,9% del
 corpus. Los tres restantes son variantes de etiqueta realmente usadas por los
-participantes frente a la forma registrada en la consulta:
+participantes frente a la forma registrada en la consulta, a saber
 `#QueSeVayanLosMilicos` por `#VayanseMilicos` y `#ChadwickAsesino` por la
 palabra `chadwick`.
 
-El contraste no recupera las consultas formuladas como palabra suelta —`INDH`,
-`congreso`, `Saqueos`— por estar restringido a hashtags, de modo que confirma
-la documentación sin sustituirla.
+El contraste no recupera las consultas formuladas como palabra suelta
+(`INDH`, `congreso`, `Saqueos`) por estar restringido a hashtags, de modo que
+confirma la documentación sin sustituirla.
+
+## Lo que el volumen de un término no dice {#sec-nomedible}
+
+Un corpus construido por consulta impone un límite que conviene declarar antes
+de cualquier uso. La frecuencia de un término que figura entre las 49 consultas
+no mide cuánto se usó ese término, sino con cuánta intensidad se lo fue a
+buscar. `#ChileDesperto` aparece en 775.630 publicaciones y la frase «estallido
+social» en 7.146, pero la primera es una consulta y la segunda no, de modo que
+la razón entre ambas cifras no admite lectura sustantiva. La comparación
+legítima se da entre términos que comparten el mismo régimen de muestreo.
+
+Entre los catorce términos del vocabulario del evento que no son consulta, la
+frase «estallido social» ocupa el puesto once, por debajo de «guerra»,
+«cacerolazo», «abuso», `#ChileDespierta`, «revolución», «dignidad», «Chile
+despertó» sin etiqueta, «despertar», «estallido» a secas y «rebelión». Contra
+`#ChileDespierta`, que tampoco es consulta, la razón es de 102.624 a 7.146.
+Medida sobre el máximo horario de cada término en lugar del total, la razón es
+de 4.707 a 317. Los dos cálculos coinciden en el orden de magnitud.
+
+Hay una segunda forma del mismo problema, menos visible. Un término que no es
+consulta puede aparecer contenido dentro de una que sí lo es. La palabra
+«guerra» calza dentro de `#NoEstamosEnGuerra`, de modo que una búsqueda directa
+le atribuía 264.743 publicaciones con su máximo horario en la misma hora que el
+del hashtag. Al borrar la consulta del texto antes de buscar la palabra quedan
+129.939, la mitad. Se revisaron los veintiún términos del vocabulario contra las
+49 consultas y es el único caso, pero cualquier término que se agregue exige la
+misma revisión.
+
+Ambos recuentos son pisos y no totales. Un término que no es consulta entra al
+corpus solo cuando acompaña a alguna de las 49, así que lo que se mide es su uso
+entre quienes empleaban las etiquetas del evento y no en el conjunto de Twitter
+chileno. La razón entre dos términos que no son consulta sí resulta comparable,
+porque ambos están condicionados de la misma manera.
 
 ## Índice de contaminación por consulta ambigua {#sec-contaminacion}
 
 Seis de las consultas son hashtags de fecha y aportan 941.446 publicaciones
-(15,4% del corpus). Son términos de uso global: cualquier usuario del mundo
-puede emplear `#18Oct` ese día para cualquier asunto.
+(15,4% del corpus). Son términos de uso global, de modo que cualquier usuario
+del mundo puede emplear `#18Oct` ese día para cualquier asunto.
 
 Para medir el efecto se define, sobre las comunidades de la red de retweets del
 18 de octubre, la fracción de publicaciones que contiene un hashtag de fecha
@@ -283,14 +320,15 @@ kable(t[, .(Comunidad, Publicaciones = fmt(tweets),
       align = "lrrr", booktabs = TRUE)
 ```
 
-La separación es completa: las tres comunidades no chilenas presentan entre
+La separación es completa. Las tres comunidades no chilenas presentan entre
 89,9% y 100% de publicaciones ingresadas solo por hashtag de fecha, y las cinco
 chilenas entre 0,0% y 0,6%. La comunidad 8 no contiene ninguna publicación con
 vocabulario del estallido.
 
 Estas comunidades agrupan 10.828 cuentas y 74.130 retweets, el 19,1% de los
 nodos de la red. Su penetración en la conversación chilena, sin embargo, es
-marginal: solo el 1,99% de sus retweets alcanza cuentas chilenas, y apenas el
+marginal, porque solo el 1,99% de sus retweets alcanza cuentas chilenas y
+apenas el
 0,42% de los retweets chilenos amplifica cuentas del bloque. Presencia y
 influencia difieren en dos órdenes de magnitud, lo que advierte contra inferir
 influencia a partir del volumen.
@@ -320,9 +358,10 @@ kable(data.table(
 ```
 
 La validación emplea seis indicadores que **no intervienen** en la regla de
-exclusión, de modo que el contraste no es circular: país de geolocalización,
+exclusión, de modo que el contraste no es circular. Son país de
+geolocalización,
 ubicación declarada en el perfil, idioma, y marcadores léxicos chilenos
-—`weón`, `cachai`, `po`, `pacos`— y venezolanos.
+(`weón`, `cachai`, `po`, `pacos`) y venezolanos.
 
 ![Validación del subconjunto recomendado. Los indicadores son independientes de la regla con que se construyó la exclusión.](fig/fig7_subconjunto.pdf){#fig-subconjunto width=100%}
 
@@ -340,17 +379,51 @@ kable(t(sv[, .(conjunto, `País = Chile (geo.)` = `pais = Chile (geolocalizadas)
 
 El material excluido resulta 55,1% venezolano por ubicación declarada y 38,6%
 por marcador léxico, frente a 1,2% y 0,9% en el subconjunto recomendado. La
-separación opera en ambos sentidos: lo retirado es mayoritariamente ajeno y lo
+separación opera en ambos sentidos. Lo retirado es mayoritariamente ajeno y lo
 retenido es más chileno que el corpus de partida.
+
+La validación léxica gana nitidez al restringirla al 18 de octubre, que es el
+día para el que se conserva el texto completo. Dentro de ese día el subconjunto
+limpio presenta 12,56% de marcador chileno y 0,09% de marcador venezolano,
+mientras el material excluido presenta 0,30% y 55,88%. La distancia en el
+marcador venezolano es de tres órdenes de magnitud, y el contraste no depende de
+ninguno de los términos con que se construyó la regla de exclusión.
 
 **Sobre-exclusión declarada.** La regla (b) retira toda la actividad de esas
 cuentas, incluida la que sí trata de Chile. Entre el material excluido quedan
 66.680 usos de `#toquedequeda` y 50.569 de `#ChileDesperto`, casi todos
-atribuibles a la comunidad 1 —medios estatales venezolanos que cubrieron el
-episodio—, cuyo índice de contaminación es 89,9% y no 100%. La decisión de
+atribuibles a la comunidad 1, que reúne medios estatales venezolanos que
+cubrieron el episodio y cuyo índice de contaminación es 89,9% y no 100%. La decisión de
 tratar esa cobertura como ajena a la conversación chilena es interpretativa, no
 técnica; quien sostenga que forma parte del fenómeno puede aplicar únicamente
 la regla (a).
+
+### La familia de cortes {.unnumbered}
+
+El subconjunto recomendado no es el único corte útil. La @tbl-cortes reúne los
+diez que el repositorio deja definidos, cada uno con su regla y su tamaño.
+Separarlos importa porque responden a preguntas distintas. El corpus completo
+mide la recolección y no el evento; el subconjunto limpio sostiene cualquier
+afirmación sobre Chile; las publicaciones originales son el denominador correcto
+cuando se quiere medir producción en lugar de circulación; los cortes de cuentas
+fijan el denominador de cualquier modelo de posición. El material excluido no es
+descarte, sino un corpus venezolano de las mismas fechas que sirve de control.
+
+```{r}
+#| label: tbl-cortes
+#| tbl-cap: "La familia de cortes del corpus. Las unidades difieren, de modo que los tamaños no se suman entre filas."
+sc <- leer("subconjuntos.csv")
+kable(sc[, .(Corte = nombre, Unidad = unidad, N = fmt(n),
+             `Del corpus` = fifelse(is.na(pct_corpus), "",
+                paste0(format(pct_corpus, decimal.mark = ","), "\\%")))],
+      align = "llrr", booktabs = TRUE)
+```
+
+Los cortes cuadran entre sí. El subconjunto limpio y el material excluido suman
+el corpus completo, la red del 18 de octubre cubre el 95,9% de las publicaciones
+de ese día y el núcleo está contenido en las cuentas de la red. La verificación
+corre junto con el cálculo, de modo que una regla que se modifique sin cuidado
+rompe la ejecución en lugar de producir una tabla silenciosamente inconsistente.
 
 ## Estructura de la red y clases de cuenta
 
@@ -382,24 +455,81 @@ kable(c2[, .(Clase = clase, Cuentas = fmt(cuentas),
 
 Una cuenta de cargo público recibe en promedio 956 retweets y una ciudadana 6,
 una razón de 152 a 1. Sin embargo, la clase política concentra apenas el 2,23%
-de la amplificación total: de las quince cuentas más retuiteadas del corpus,
+de la amplificación total. De las quince cuentas más retuiteadas del corpus,
 una sola corresponde a un cargo electo. La asimetría se explica por el
-rendimiento y no por el volumen: la clase política produce 451 textos únicos en
+rendimiento y no por el volumen. La clase política produce 451 textos únicos en
 19 días, cada uno de los cuales circula 265,9 veces, frente a 7,3 de un texto
 ciudadano.
+
+## Dónde vive cada término dentro de la red {#sec-exposicion}
+
+Las comunidades admiten una segunda lectura, que no es de volumen sino de
+posición. La advertencia de la @sec-nomedible no alcanza a esta medición, porque
+la consulta determina cuántas publicaciones ingresan al corpus y no en qué
+vecindario de la red caen. Condicional en que un término aparezca, su reparto
+entre comunidades resulta interpretable tanto para los términos de consulta como
+para los demás.
+
+Se define sobre las aristas de la red del 18 de octubre un indicador por
+término, igual al número de retweets de ese par que lo contienen. La exposición
+de una cuenta es la suma del indicador sobre sus aristas incidentes. A partir de
+ella se calculan dos cantidades. La primera es la cuota de exposición que recibe
+cada comunidad dividida por la cuota de cuentas que le corresponde, de modo que
+1 señala el reparto esperado por tamaño. La segunda sigue la construcción de la
+paradoja de la amistad [@feld1991friends] y compara la exposición de cada cuenta
+con la exposición media de sus vecinas, lo que distingue un término que se
+difunde más allá del vecindario inmediato de uno que permanece encapsulado donde
+ya está.
+
+```{r}
+#| label: tbl-exposicion
+#| tbl-cap: "Sobrerrepresentación de cada término por comunidad, 18 de octubre de 2019. El valor es la cuota de exposición dividida por la cuota de cuentas, de modo que 1 es el reparto esperado por tamaño."
+ex <- leer("exposicion_comunidad.csv")
+w  <- dcast(ex, termino ~ nombre, value.var = "sobre", fill = 0)
+et <- c(estallido_social = "«estallido social»", chiledespierta = "#ChileDespierta",
+        chiledesperto = "#ChileDespertó", evasionmasiva = "#EvasiónMasiva",
+        toquedequeda = "#toquedequeda", paronacional = "#ParoNacional",
+        abuso = "«abuso»", cacerolazo = "«cacerolazo»", dignidad = "«dignidad»",
+        represion = "«carabineros», «pacos»")
+w[, Término := et[termino]]
+co <- c("Prensa chilena", "Núcleo político (CL)", "Ciudadana (CL)",
+        "Fandom K-pop (CL)", "Medios estatales (VE)")
+kable(w[order(-get(co[1])), c("Término", co), with = FALSE],
+      digits = 2, align = "lrrrrr", booktabs = TRUE)
+```
+
+El resultado separa el vocabulario en dos familias. La frase «estallido social»
+alcanza una sobrerrepresentación de 6,56 en la comunidad de prensa chilena, que
+reúne el 4,9% de las cuentas, y de 0,12 en la comunidad ciudadana. Ningún otro
+término del vocabulario del evento se concentra tanto en la prensa, con la sola
+excepción parcial de `#toquedequeda`, que llega a 3,87 por tratarse de un hecho
+noticioso antes que de un nombre. `#ChileDespierta` presenta el patrón inverso,
+con 0,42 en la prensa y 2,16 en la comunidad ciudadana. El contraste da forma
+medible a una observación que la literatura sobre el período ha formulado en
+términos cualitativos, a saber que «estallido social» operó como descripción
+externa mientras quienes participaban se autodescribían de otro modo.
+
+La paradoja de la amistad ordena los mismos términos por alcance. El vocabulario
+de agravio se difunde ampliamente ya el 18 de octubre, con 97,2% de las cuentas
+expuestas a «carabineros» o «pacos» rodeadas de vecinas más expuestas que ellas,
+92,4% en «abuso» y 90,0% en «dignidad». Los nombres del evento se comportan al
+revés y permanecen locales, con 66,1% en `#ChileDespierta` y 45,7% en
+`#ChileDespertó`, que ese día aún circulaba dentro de vecindarios estrechos y
+recién alcanzaría su máximo la tarde del 19. El corpus permite así distinguir dos
+velocidades dentro de un mismo ciclo, una para el agravio y otra para el nombre.
 
 # Demostración de uso: dinámica temporal de los polos {#sec-polos}
 
 Para ilustrar qué tipo de preguntas admiten las anotaciones entregadas, se
-presenta un análisis sobre una de ellas: si existió una contraparte progobierno en la conversación y en qué
+presenta un análisis sobre una de ellas, la de si existió una contraparte progobierno en la conversación y en qué
 momento dejó de existir. Se mide por tres vías independientes.
 
 La primera es léxica. Se definen dos repertorios de consigna a partir de
-hashtags verificados en el corpus —progobierno: `#YoApoyoAlPresidente`,
-`#CondenamosLaDelincuencia`, `#PazParaChile`; antigobierno: `#RenunciaPiñera`,
-`#PiñeraDictador`, `#QueSeVayanLosMilicos`, `#ChileViolatesHumanRights`, entre
-otros— y se calculan tasas diarias por 10.000 publicaciones, lo que neutraliza
-la enorme variación de volumen entre días. Se excluye del índice
+hashtags verificados en el corpus. El repertorio progobierno reúne
+`#YoApoyoAlPresidente`, `#CondenamosLaDelincuencia` y `#PazParaChile`, y el
+antigobierno `#RenunciaPiñera`, `#PiñeraDictador`, `#QueSeVayanLosMilicos` y
+`#ChileViolatesHumanRights`, entre otros. Se calculan tasas diarias por 10.000
+publicaciones, lo que neutraliza la fuerte variación de volumen entre días. Se excluye del índice
 `#ChileSomosTodos`, pese a sus 136.888 apariciones, por haber sido empleado por
 ambas partes como consigna de unidad; asignarlo a un polo sería arbitrario.
 
@@ -438,7 +568,7 @@ El polo progobierno desaparece dos veces. El 12 de octubre, antes del
 estallido, constituía el 20,7% de la red y sus consignas superaban a las
 opositoras. Entre el 13 y el 19 de octubre deja de existir como estructura:
 ninguna comunidad progobierno en siete días consecutivos. Reaparece el 20 y el
-21 —durante el estado de emergencia y los saqueos— alcanzando el 18,6% de la
+21, durante el estado de emergencia y los saqueos, alcanzando el 18,6% de la
 red y su máximo absoluto de consignas, y desde el 22 de octubre no vuelve a
 formar comunidad en ningún día.
 
@@ -473,19 +603,39 @@ de ese tipo no es despreciable.
    @sec-contaminacion. Se recomienda excluir las comunidades 1, 2 y 8 de todo
    análisis sustantivo sobre el estallido.
 
-4. **La clase *medio* es heurística.** A diferencia de la clase política, que
+4. **La frecuencia de un término de consulta no es una medida de uso.** Siete
+   de los términos del vocabulario del evento figuran entre las 49 consultas,
+   de modo que su volumen refleja el diseño de la recolección. Las
+   comparaciones de frecuencia deben restringirse a términos que compartan
+   régimen de muestreo, y los recuentos de los que no son consulta son pisos
+   y no totales. Véase la @sec-nomedible.
+
+5. **Contaminación por contención.** Un término que no es consulta puede
+   quedar contenido dentro de una que sí lo es, lo que infla su recuento sin
+   que nada lo señale. El caso detectado es «guerra» dentro de
+   `#NoEstamosEnGuerra`, que duplicaba la cifra. Todo término nuevo exige
+   contrastarlo contra la lista de consultas antes de contarlo.
+
+6. **La clase *medio* es heurística.** A diferencia de la clase política, que
    procede de un registro, se detecta por vocabulario y presenta errores en
    ambas direcciones. Debe usarse como filtro y no como censo.
 
-5. **La clasificación de polos es léxica, no ideológica.** Véase la
+7. **La clasificación de polos es léxica, no ideológica.** Véase la
    @sec-polos.
 
-6. **Perfil léxico de la clase política no interpretable.** Con 451 textos
+8. **Perfil léxico de la clase política no interpretable.** Con 451 textos
    únicos, las medidas de especificidad quedan dominadas por un puñado de
    publicaciones virales.
 
-7. **Cobertura incompleta del padrón.** Se identifican 135 de 156 diputados en
+9. **Cobertura incompleta del padrón.** Se identifican 135 de 156 diputados en
    ejercicio (86,5%) y 6 de 16 ministros.
+
+10. **El modelo de la @sec-ergm se estima sobre el núcleo.** Un ERGM sobre
+    56.724 nodos no es computable, de modo que los coeficientes describen la
+    estructura entre las 429 cuentas más amplificadas del 18 de octubre y no
+    la red completa. La red del núcleo además es una proyección por audiencia
+    compartida, no dirigida, así que no admite los términos de reciprocidad y
+    de grado de entrada y salida que serían naturales en una red de retweets.
 
 # Declaración ética
 

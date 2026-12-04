@@ -66,8 +66,16 @@ capture.output({
   cat("Memoria :", tam(as.numeric(object.size(datos))), "\n\n")
   print(estructura, nrows = 500)
 }, file = ruta_estructura)
-fwrite(estructura, file.path(RUTA_TAB, "estructura_datos.csv"))
+# La columna de ejemplos trae texto de publicaciones, biografias de perfil y
+# URLs de estado, o sea contenido que los terminos de servicio de X no dejan
+# redistribuir. La tabla versionable va sin ella; los ejemplos quedan en un
+# archivo aparte que .gitignore excluye, porque para explorar el corpus en
+# local son utiles. El .txt de arriba tampoco los lleva.
+fwrite(estructura[, !"ejemplo"], file.path(RUTA_TAB, "estructura_datos.csv"))
+fwrite(estructura[!is.na(ejemplo), .(columna, ejemplo)],
+       file.path(RUTA_TAB, "estructura_ejemplos.csv"))
 message("Reporte de estructura -> ", ruta_estructura)
+message("  ejemplos -> estructura_ejemplos.csv (no se versiona)")
 
 # --- 3. Aplanar columnas-lista --------------------------------------------
 # rtweet guarda hashtags/menciones/urls como listas; el CSV necesita texto.

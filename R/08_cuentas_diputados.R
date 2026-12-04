@@ -134,8 +134,16 @@ if (nrow(dup)) {
           paste(sprintf("  @%s -> %s", dup$c, dup$quienes), collapse = "\n"))
 } else message("Control: ninguna cuenta asignada a dos personas.")
 
-fwrite(res, file.path(RUTA_TAB, "diputados_cuentas.csv"))
+# La biografia del perfil no va a la tabla versionada. Es contenido de la
+# plataforma, nada aguas abajo la consume (ni R/09 ni R/20 la leen) y el
+# repositorio no tiene por que redistribuirla. Se conserva en un archivo
+# aparte, que .gitignore excluye, porque la revision manual de los handles
+# que cambiaron si la necesita.
+fwrite(res[, !"bio"], file.path(RUTA_TAB, "diputados_cuentas.csv"))
 message("  tabla  -> diputados_cuentas.csv")
+fwrite(res[!is.na(bio), .(nombre, cuenta, confirmacion, bio)],
+       file.path(RUTA_TAB, "diputados_bio_auditoria.csv"))
+message("  tabla  -> diputados_bio_auditoria.csv (no se versiona)")
 
 # --- Resumen (solo quienes ejercian en octubre de 2019) ---------------------
 e <- res[en_ejercicio_oct2019 == TRUE]

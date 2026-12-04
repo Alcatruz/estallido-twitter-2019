@@ -1,12 +1,13 @@
 clave,nombre,unidad,n,regla,uso,pct_corpus
-completo,Corpus completo,publicaciones,6119933,Todo lo recolectado entre el 11 y el 29 de octubre de 2019 con las 49 consultas.,"Unidad de deposito. Mide la recoleccion, no el evento.",100
-limpio,Subconjunto limpio,publicaciones,4995305,"Fuera la publicacion con hashtag de fecha y sin vocabulario chileno, y fuera toda publicacion de cuentas de las comunidades 1, 2 y 8 de la red del 18-O.",Corte recomendado para cualquier afirmacion sustantiva sobre Chile.,81.62
+completo,Corpus completo,publicaciones,6119933,Todo lo recolectado entre el 11 y el 29 de octubre de 2019 con las 49 consultas.,"Unidad de depósito. Mide la recolección, no el evento.",100
+limpio,Subconjunto limpio,publicaciones,4995305,"Fuera la publicación con hashtag de fecha y sin vocabulario chileno, y fuera toda publicación de cuentas de las comunidades 1, 2 y 8 de la red del 18-O.",Corte recomendado para cualquier afirmación sustantiva sobre Chile.,81.62
 excluido,Material excluido,publicaciones,1124628,El complemento del subconjunto limpio.,"Corpus venezolano de las mismas fechas. Sirve de control, no es descarte.",18.38
-originales,Publicaciones originales,publicaciones,764154,"Publicaciones que no son retweet, en todo el corpus.",Denominador correcto para medir produccion en vez de circulacion.,12.49
-textos_unicos,Textos unicos del 18-O,textos,54101,"Textos distintos, normalizados por espacio y mayusculas, entre las publicaciones originales del 18 de octubre.",Separa autoria de repeticion literal.,
-dia_18oct,Publicaciones del 18 de octubre,publicaciones,524528,"Todas las publicaciones del 18 de octubre de 2019, hora de Chile.",Denominador del dia del estallido.,8.57
-red_18oct_pub,Publicaciones de la red del 18-O,publicaciones,503020,"Publicaciones del 18 de octubre cuyo autor o emisor tiene comunidad asignada, o sea que esta en la red podada a coreness >= 2. No son todas las del dia.",Insumo de la red de retweets de ese dia.,8.22
-red_18oct_cuentas,Cuentas de la red del 18-O,cuentas,56724,Cuentas con coreness >= 2 en la red de retweets del 18 de octubre.,Unidad de cualquier analisis estructural.,
-nucleo,Nucleo de la red,cuentas,429,"Cuentas con 100 o mas retweets recibidos ese dia, fuera de las comunidades 1, 2 y 8, conectadas por audiencia compartida y podadas a los 6 vinculos mas fuertes por cuenta.",Actores publicos de la conversacion. Es lo unico que se nombra.,
-escalables,Cuentas escalables,cuentas,36093,Cuentas con 5 o mas publicaciones originales en el corpus.,Denominador de cualquier modelo de escala o de posicion.,
-cargos,Cuentas de cargos publicos,cuentas,171,"Padron de diputados, senadores y ministros con cuenta verificada (R/08a, R/09).","Subconjunto con atributos externos: partido, camara, bloque.",
+originales,Publicaciones originales,publicaciones,764154,"Publicaciones que no son retweet, en todo el corpus.",Denominador correcto para medir producción en vez de circulación.,12.49
+textos_corpus,Textos únicos del corpus,textos,755220,"Valores distintos de la columna de texto en el corpus completo. Un retweet repite el texto del original, de modo que el conteo colapsa las copias.",Denominador correcto para cualquier medida de vocabulario o de discurso.,
+textos_unicos,Textos únicos del 18-O,textos,54101,"Textos distintos, normalizados por espacio y mayúsculas, entre las publicaciones originales del 18 de octubre.",Separa autoría de repetición literal.,
+dia_18oct,Publicaciones del 18 de octubre,publicaciones,524528,"Todas las publicaciones del 18 de octubre de 2019, hora de Chile.",Denominador del día del estallido.,8.57
+red_18oct_pub,Publicaciones de la red del 18-O,publicaciones,503020,"Publicaciones del 18 de octubre cuyo autor o emisor tiene comunidad asignada, o sea que está en la red podada a coreness >= 2. No son todas las del día.",Insumo de la red de retweets de ese día.,8.22
+red_18oct_cuentas,Cuentas de la red del 18-O,cuentas,56724,Cuentas con coreness >= 2 en la red de retweets del 18 de octubre.,Unidad de cualquier análisis estructural.,
+nucleo,Núcleo de la red,cuentas,429,"Cuentas con 100 o más retweets recibidos ese día, fuera de las comunidades 1, 2 y 8, conectadas por audiencia compartida y podadas a los 6 vínculos más fuertes por cuenta.",Actores públicos de la conversación. Es lo único que se nombra.,
+escalables,Cuentas escalables,cuentas,36093,Cuentas con 5 o más publicaciones originales en el corpus.,Denominador de cualquier modelo de escala o de posición.,
+cargos,Cuentas de cargos públicos,cuentas,171,"Padrón de diputados, senadores y ministros con cuenta verificada (R/08a, R/09).","Subconjunto con atributos externos de partido, cámara y bloque.",

@@ -1,49 +1,70 @@
-comunidad,exposicion,termino,cuota,limpia
-10,288725,evasionmasiva,0.4516,TRUE
-7,275349,evasionmasiva,0.4307,TRUE
-11,28798,evasionmasiva,0.045,TRUE
-5,19118,evasionmasiva,0.0299,TRUE
-6,18380,evasionmasiva,0.0287,TRUE
-1,6506,evasionmasiva,0.0102,FALSE
-2,453,evasionmasiva,7e-04,FALSE
-10,517,chiledesperto,0.8078,TRUE
-7,84,chiledesperto,0.1312,TRUE
-11,9,chiledesperto,0.0141,TRUE
-1,6,chiledesperto,0.0094,FALSE
-6,6,chiledesperto,0.0094,TRUE
-5,4,chiledesperto,0.0063,TRUE
-2,3,chiledesperto,0.0047,FALSE
-1,541,toquedequeda,0.4531,FALSE
-5,227,toquedequeda,0.1901,TRUE
-10,203,toquedequeda,0.17,TRUE
-7,153,toquedequeda,0.1281,TRUE
-11,31,toquedequeda,0.026,TRUE
-6,11,toquedequeda,0.0092,TRUE
-2,4,toquedequeda,0.0034,FALSE
-7,1969,chiledespierta,0.465,TRUE
-10,1350,chiledespierta,0.3188,TRUE
-11,601,chiledespierta,0.1419,TRUE
-6,179,chiledespierta,0.0423,TRUE
-5,88,chiledespierta,0.0208,TRUE
-1,13,chiledespierta,0.0031,FALSE
-2,3,chiledespierta,7e-04,FALSE
-10,461,estallido_social,0.6213,TRUE
-5,239,estallido_social,0.3221,TRUE
-7,31,estallido_social,0.0418,TRUE
-11,6,estallido_social,0.0081,TRUE
-6,3,estallido_social,0.004,TRUE
-1,1,estallido_social,0.0013,FALSE
-10,13320,abuso,0.5404,TRUE
-7,8245,abuso,0.3345,TRUE
-11,2257,abuso,0.0916,TRUE
-6,350,abuso,0.0142,TRUE
-5,175,abuso,0.0071,TRUE
-1,159,abuso,0.0065,FALSE
-2,46,abuso,0.0019,FALSE
-10,17792,cacerolazo,0.6404,TRUE
-7,6565,cacerolazo,0.2363,TRUE
-11,1322,cacerolazo,0.0476,TRUE
-5,728,cacerolazo,0.0262,TRUE
-6,704,cacerolazo,0.0253,TRUE
-1,366,cacerolazo,0.0132,FALSE
-2,124,cacerolazo,0.0045,FALSE
+comunidad,exposicion,termino,cuota,cuentas,cuota_cuentas,sobre,nombre,limpia
+10,13320,abuso,0.5404,19722,0.347683520203089,1.55,Nucleo politico (CL),TRUE
+11,2257,abuso,0.0916,3734,0.0658275156900078,1.39,Ciudadana (CL),TRUE
+7,8245,abuso,0.3345,16689,0.294214089274381,1.14,Fandom K-pop (CL),TRUE
+6,350,abuso,0.0142,2142,0.0377617939496509,0.38,Mixta,TRUE
+5,175,abuso,0.0071,2784,0.049079754601227,0.14,Prensa chilena,TRUE
+1,159,abuso,0.0065,5177,0.0912664833227558,0.07,Medios estatales (VE),FALSE
+2,46,abuso,0.0019,5406,0.0953035752062619,0.02,Medios opositores (VE),FALSE
+10,17792,cacerolazo,0.6404,19722,0.347683520203089,1.84,Nucleo politico (CL),TRUE
+7,6565,cacerolazo,0.2363,16689,0.294214089274381,0.8,Fandom K-pop (CL),TRUE
+11,1322,cacerolazo,0.0476,3734,0.0658275156900078,0.72,Ciudadana (CL),TRUE
+6,704,cacerolazo,0.0253,2142,0.0377617939496509,0.67,Mixta,TRUE
+5,728,cacerolazo,0.0262,2784,0.049079754601227,0.53,Prensa chilena,TRUE
+1,366,cacerolazo,0.0132,5177,0.0912664833227558,0.14,Medios estatales (VE),FALSE
+2,124,cacerolazo,0.0045,5406,0.0953035752062619,0.05,Medios opositores (VE),FALSE
+10,517,chiledesperto,0.8078,19722,0.347683520203089,2.32,Nucleo politico (CL),TRUE
+7,84,chiledesperto,0.1312,16689,0.294214089274381,0.45,Fandom K-pop (CL),TRUE
+6,6,chiledesperto,0.0094,2142,0.0377617939496509,0.25,Mixta,TRUE
+11,9,chiledesperto,0.0141,3734,0.0658275156900078,0.21,Ciudadana (CL),TRUE
+5,4,chiledesperto,0.0063,2784,0.049079754601227,0.13,Prensa chilena,TRUE
+1,6,chiledesperto,0.0094,5177,0.0912664833227558,0.1,Medios estatales (VE),FALSE
+2,3,chiledesperto,0.0047,5406,0.0953035752062619,0.05,Medios opositores (VE),FALSE
+11,601,chiledespierta,0.1419,3734,0.0658275156900078,2.16,Ciudadana (CL),TRUE
+7,1969,chiledespierta,0.465,16689,0.294214089274381,1.58,Fandom K-pop (CL),TRUE
+6,179,chiledespierta,0.0423,2142,0.0377617939496509,1.12,Mixta,TRUE
+10,1350,chiledespierta,0.3188,19722,0.347683520203089,0.92,Nucleo politico (CL),TRUE
+5,88,chiledespierta,0.0208,2784,0.049079754601227,0.42,Prensa chilena,TRUE
+1,13,chiledespierta,0.0031,5177,0.0912664833227558,0.03,Medios estatales (VE),FALSE
+2,3,chiledespierta,7e-04,5406,0.0953035752062619,0.01,Medios opositores (VE),FALSE
+7,2340,dignidad,0.4486,16689,0.294214089274381,1.52,Fandom K-pop (CL),TRUE
+1,633,dignidad,0.1214,5177,0.0912664833227558,1.33,Medios estatales (VE),FALSE
+10,1747,dignidad,0.3349,19722,0.347683520203089,0.96,Nucleo politico (CL),TRUE
+2,348,dignidad,0.0667,5406,0.0953035752062619,0.7,Medios opositores (VE),FALSE
+6,62,dignidad,0.0119,2142,0.0377617939496509,0.31,Mixta,TRUE
+11,34,dignidad,0.0065,3734,0.0658275156900078,0.1,Ciudadana (CL),TRUE
+5,18,dignidad,0.0035,2784,0.049079754601227,0.07,Prensa chilena,TRUE
+5,239,estallido_social,0.3221,2784,0.049079754601227,6.56,Prensa chilena,TRUE
+10,461,estallido_social,0.6213,19722,0.347683520203089,1.79,Nucleo politico (CL),TRUE
+7,31,estallido_social,0.0418,16689,0.294214089274381,0.14,Fandom K-pop (CL),TRUE
+11,6,estallido_social,0.0081,3734,0.0658275156900078,0.12,Ciudadana (CL),TRUE
+6,3,estallido_social,0.004,2142,0.0377617939496509,0.11,Mixta,TRUE
+1,1,estallido_social,0.0013,5177,0.0912664833227558,0.01,Medios estatales (VE),FALSE
+7,275349,evasionmasiva,0.4307,16689,0.294214089274381,1.46,Fandom K-pop (CL),TRUE
+10,288725,evasionmasiva,0.4516,19722,0.347683520203089,1.3,Nucleo politico (CL),TRUE
+6,18380,evasionmasiva,0.0287,2142,0.0377617939496509,0.76,Mixta,TRUE
+11,28798,evasionmasiva,0.045,3734,0.0658275156900078,0.68,Ciudadana (CL),TRUE
+5,19118,evasionmasiva,0.0299,2784,0.049079754601227,0.61,Prensa chilena,TRUE
+1,6506,evasionmasiva,0.0102,5177,0.0912664833227558,0.11,Medios estatales (VE),FALSE
+2,453,evasionmasiva,7e-04,5406,0.0953035752062619,0.01,Medios opositores (VE),FALSE
+10,50782,paronacional,0.7036,19722,0.347683520203089,2.02,Nucleo politico (CL),TRUE
+6,1978,paronacional,0.0274,2142,0.0377617939496509,0.73,Mixta,TRUE
+7,13982,paronacional,0.1937,16689,0.294214089274381,0.66,Fandom K-pop (CL),TRUE
+11,2229,paronacional,0.0309,3734,0.0658275156900078,0.47,Ciudadana (CL),TRUE
+5,1308,paronacional,0.0181,2784,0.049079754601227,0.37,Prensa chilena,TRUE
+1,1604,paronacional,0.0222,5177,0.0912664833227558,0.24,Medios estatales (VE),FALSE
+2,41,paronacional,6e-04,5406,0.0953035752062619,0.01,Medios opositores (VE),FALSE
+7,60811,represion,0.6293,16689,0.294214089274381,2.14,Fandom K-pop (CL),TRUE
+10,28575,represion,0.2957,19722,0.347683520203089,0.85,Nucleo politico (CL),TRUE
+11,2920,represion,0.0302,3734,0.0658275156900078,0.46,Ciudadana (CL),TRUE
+6,1240,represion,0.0128,2142,0.0377617939496509,0.34,Mixta,TRUE
+5,1518,represion,0.0157,2784,0.049079754601227,0.32,Prensa chilena,TRUE
+1,1263,represion,0.0131,5177,0.0912664833227558,0.14,Medios estatales (VE),FALSE
+2,114,represion,0.0012,5406,0.0953035752062619,0.01,Medios opositores (VE),FALSE
+1,541,toquedequeda,0.4531,5177,0.0912664833227558,4.96,Medios estatales (VE),FALSE
+5,227,toquedequeda,0.1901,2784,0.049079754601227,3.87,Prensa chilena,TRUE
+10,203,toquedequeda,0.17,19722,0.347683520203089,0.49,Nucleo politico (CL),TRUE
+7,153,toquedequeda,0.1281,16689,0.294214089274381,0.44,Fandom K-pop (CL),TRUE
+11,31,toquedequeda,0.026,3734,0.0658275156900078,0.39,Ciudadana (CL),TRUE
+6,11,toquedequeda,0.0092,2142,0.0377617939496509,0.24,Mixta,TRUE
+2,4,toquedequeda,0.0034,5406,0.0953035752062619,0.04,Medios opositores (VE),FALSE

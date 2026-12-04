@@ -111,6 +111,7 @@ co18[, status_id := as.character(status_id)]
 
 nodos  <- as.data.table(read_parquet(file.path(RUTA_PROC, "nodos_18oct.parquet")))
 nucleo <- fread(file.path(RUTA_TAB, "nucleo_nodos.csv"), encoding = "UTF-8")
+est    <- fread(file.path(RUTA_TAB, "estructura_datos.csv"), encoding = "UTF-8")
 clas   <- as.data.table(read_parquet(file.path(RUTA_PROC, "clasificacion_cuentas.parquet")))
 pol    <- fread(file.path(RUTA_PROY, "data", "cuentas_politicas.csv"), encoding = "UTF-8")
 
@@ -127,11 +128,11 @@ SUB <- rbindlist(list(
   data.table(clave = "completo", nombre = "Corpus completo", unidad = "publicaciones",
              n = N_COMPLETO,
              regla = "Todo lo recolectado entre el 11 y el 29 de octubre de 2019 con las 49 consultas.",
-             uso = "Unidad de deposito. Mide la recoleccion, no el evento."),
+             uso = "Unidad de depósito. Mide la recolección, no el evento."),
   data.table(clave = "limpio", nombre = "Subconjunto limpio", unidad = "publicaciones",
              n = x[limpio == TRUE, .N],
-             regla = "Fuera la publicacion con hashtag de fecha y sin vocabulario chileno, y fuera toda publicacion de cuentas de las comunidades 1, 2 y 8 de la red del 18-O.",
-             uso = "Corte recomendado para cualquier afirmacion sustantiva sobre Chile."),
+             regla = "Fuera la publicación con hashtag de fecha y sin vocabulario chileno, y fuera toda publicación de cuentas de las comunidades 1, 2 y 8 de la red del 18-O.",
+             uso = "Corte recomendado para cualquier afirmación sustantiva sobre Chile."),
   data.table(clave = "excluido", nombre = "Material excluido", unidad = "publicaciones",
              n = x[limpio == FALSE, .N],
              regla = "El complemento del subconjunto limpio.",
@@ -139,49 +140,59 @@ SUB <- rbindlist(list(
   data.table(clave = "originales", nombre = "Publicaciones originales", unidad = "publicaciones",
              n = x[is_retweet == FALSE, .N],
              regla = "Publicaciones que no son retweet, en todo el corpus.",
-             uso = "Denominador correcto para medir produccion en vez de circulacion."),
-  data.table(clave = "textos_unicos", nombre = "Textos unicos del 18-O", unidad = "textos",
+             uso = "Denominador correcto para medir producción en vez de circulación."),
+  data.table(clave = "textos_corpus", nombre = "Textos únicos del corpus", unidad = "textos",
+             n = est[columna == "text", n_unicos],
+             regla = "Valores distintos de la columna de texto en el corpus completo. Un retweet repite el texto del original, de modo que el conteo colapsa las copias.",
+             uso = "Denominador correcto para cualquier medida de vocabulario o de discurso."),
+  data.table(clave = "textos_unicos", nombre = "Textos únicos del 18-O", unidad = "textos",
              n = uniqueN(orig18$txt_n),
-             regla = "Textos distintos, normalizados por espacio y mayusculas, entre las publicaciones originales del 18 de octubre.",
-             uso = "Separa autoria de repeticion literal."),
+             regla = "Textos distintos, normalizados por espacio y mayúsculas, entre las publicaciones originales del 18 de octubre.",
+             uso = "Separa autoría de repetición literal."),
   data.table(clave = "dia_18oct", nombre = "Publicaciones del 18 de octubre", unidad = "publicaciones",
              n = x[as.Date(dia_cl) == as.Date("2019-10-18"), .N],
              regla = "Todas las publicaciones del 18 de octubre de 2019, hora de Chile.",
-             uso = "Denominador del dia del estallido."),
+             uso = "Denominador del día del estallido."),
   data.table(clave = "red_18oct_pub", nombre = "Publicaciones de la red del 18-O", unidad = "publicaciones",
              n = nrow(co18),
-             regla = "Publicaciones del 18 de octubre cuyo autor o emisor tiene comunidad asignada, o sea que esta en la red podada a coreness >= 2. No son todas las del dia.",
-             uso = "Insumo de la red de retweets de ese dia."),
+             regla = "Publicaciones del 18 de octubre cuyo autor o emisor tiene comunidad asignada, o sea que está en la red podada a coreness >= 2. No son todas las del día.",
+             uso = "Insumo de la red de retweets de ese día."),
   data.table(clave = "red_18oct_cuentas", nombre = "Cuentas de la red del 18-O", unidad = "cuentas",
              n = nrow(nodos),
              regla = "Cuentas con coreness >= 2 en la red de retweets del 18 de octubre.",
-             uso = "Unidad de cualquier analisis estructural."),
-  data.table(clave = "nucleo", nombre = "Nucleo de la red", unidad = "cuentas",
+             uso = "Unidad de cualquier análisis estructural."),
+  data.table(clave = "nucleo", nombre = "Núcleo de la red", unidad = "cuentas",
              n = nrow(nucleo),
-             regla = "Cuentas con 100 o mas retweets recibidos ese dia, fuera de las comunidades 1, 2 y 8, conectadas por audiencia compartida y podadas a los 6 vinculos mas fuertes por cuenta.",
-             uso = "Actores publicos de la conversacion. Es lo unico que se nombra."),
+             regla = "Cuentas con 100 o más retweets recibidos ese día, fuera de las comunidades 1, 2 y 8, conectadas por audiencia compartida y podadas a los 6 vínculos más fuertes por cuenta.",
+             uso = "Actores públicos de la conversación. Es lo único que se nombra."),
   data.table(clave = "escalables", nombre = "Cuentas escalables", unidad = "cuentas",
              n = nrow(escalables),
-             regla = sprintf("Cuentas con %d o mas publicaciones originales en el corpus.", MIN_ORIG_ESCALA),
-             uso = "Denominador de cualquier modelo de escala o de posicion."),
-  data.table(clave = "cargos", nombre = "Cuentas de cargos publicos", unidad = "cuentas",
+             regla = sprintf("Cuentas con %d o más publicaciones originales en el corpus.", MIN_ORIG_ESCALA),
+             uso = "Denominador de cualquier modelo de escala o de posición."),
+  data.table(clave = "cargos", nombre = "Cuentas de cargos públicos", unidad = "cuentas",
              n = nrow(pol),
-             regla = "Padron de diputados, senadores y ministros con cuenta verificada (R/08a, R/09).",
-             uso = "Subconjunto con atributos externos: partido, camara, bloque.")
+             regla = "Padrón de diputados, senadores y ministros con cuenta verificada (R/08a, R/09).",
+             uso = "Subconjunto con atributos externos de partido, cámara y bloque.")
 ))
 SUB[, pct_corpus := fifelse(unidad == "publicaciones",
                             round(100 * n / N_COMPLETO, 2), NA_real_)]
 
 # --- Cuadratura: los cortes tienen que sumar lo que dicen sumar -------------
 message("\n== Cuadratura ==")
+# format(big.mark) sobre un logico avisa que el separador de miles y el
+# decimal coinciden, que es ruido: solo se formatea cuando hay numeros.
 chk <- function(etiqueta, a, b) {
   ok <- isTRUE(a == b)
-  message(sprintf("  %-46s %s  (%s vs %s)", etiqueta, if (ok) "OK" else "NO CUADRA",
-                  format(a, big.mark = "."), format(b, big.mark = ".")))
+  det <- if (is.numeric(a) && is.numeric(b))
+           sprintf("  (%s vs %s)", format(a, big.mark = "."), format(b, big.mark = "."))
+         else ""
+  message(sprintf("  %-48s %s%s", etiqueta, if (ok) "OK" else "NO CUADRA", det))
   ok
 }
 ok1 <- chk("limpio + excluido = completo",
            SUB[clave == "limpio", n] + SUB[clave == "excluido", n], N_COMPLETO)
+ok2b <- chk("textos unicos del corpus <= publicaciones originales",
+            SUB[clave == "textos_corpus", n] <= SUB[clave == "originales", n], TRUE)
 ok2 <- chk("textos unicos <= originales del 18-O",
            SUB[clave == "textos_unicos", n] <= nrow(orig18), TRUE)
 ok3 <- chk("nucleo <= cuentas de la red del 18-O",
@@ -190,7 +201,7 @@ ok4 <- chk("red del 18-O <= publicaciones del 18 de octubre",
            SUB[clave == "red_18oct_pub", n] <= SUB[clave == "dia_18oct", n], TRUE)
 message(sprintf("  %-46s %.1f%%", "cobertura de la red sobre el dia",
                 100 * SUB[clave == "red_18oct_pub", n] / SUB[clave == "dia_18oct", n]))
-if (!all(ok1, ok2, ok3, ok4)) warning("Algun corte no cuadra: revisar antes de citar la tabla.")
+if (!all(ok1, ok2, ok2b, ok3, ok4)) warning("Algun corte no cuadra: revisar antes de citar la tabla.")
 
 fwrite(SUB, file.path(RUTA_TAB, "subconjuntos.csv"))
 message("  tabla  -> subconjuntos.csv")
@@ -288,8 +299,8 @@ comp_clase <- function(cls, etiqueta) {
 }
 CLASES <- rbind(
   comp_clase(nodos$cl,  "Cuentas de la red del 18-O"),
-  comp_clase(nucleo$cl, "Nucleo de la red"),
-  comp_clase(pol$cl,    "Cargos publicos"))
+  comp_clase(nucleo$cl, "Núcleo de la red"),
+  comp_clase(pol$cl,    "Cargos públicos"))
 message("\n== Composicion por clase de cuenta ==")
 print(dcast(CLASES, conjunto ~ clase, value.var = "pct", fill = 0))
 
