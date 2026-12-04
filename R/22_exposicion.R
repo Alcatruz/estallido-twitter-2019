@@ -349,8 +349,17 @@ message(sprintf("Red para el ERGM: %d nodos, %d aristas, densidad %.4f",
 # construccion, porque dos cuentas con audiencia compartida tienden a
 # compartirla tambien con una tercera. Se deja gwesp solo, con decaimiento
 # fijo, que es la forma estable del mismo control.
+# NOTA SOBRE LA TERMINACION. El criterio por defecto de ergm 4 exige que el
+# cero quede dentro de una region de confianza del 99% de las ecuaciones de
+# estimacion, y cuando no lo logra agranda la muestra y vuelve a intentar. Con
+# gwesp sobre esta red eso no termina: a la iteracion 17 los coeficientes ya
+# eran estables (la log-verosimilitud mejoraba 0,03 por paso y el paso era 1)
+# pero la muestra seguia creciendo sin pasar el test. Se usa el criterio de
+# Hotelling, que es el clasico y no infla la muestra indefinidamente, y se
+# informa la convergencia junto con el modelo en vez de suponerla.
 ctrl <- control.ergm(MCMC.burnin = 50000, MCMC.interval = 4000,
-                     MCMC.samplesize = 4000, MCMLE.maxit = 25,
+                     MCMC.samplesize = 6000, MCMLE.maxit = 20,
+                     MCMLE.termination = "Hotelling",
                      parallel = 0, seed = SEMILLA)
 
 ajustar <- function(f, etiqueta) {
@@ -362,9 +371,14 @@ ajustar <- function(f, etiqueta) {
     return(NULL)
   }
   s <- summary(m)
-  message(sprintf("  AIC %.1f  BIC %.1f", AIC(m), BIC(m)))
+  conv <- tryCatch(is.null(m$MCMCtheta) || !isTRUE(m$failure), error = function(e) NA)
+  message(sprintf("  AIC %.1f  BIC %.1f  convergencia MCMLE: %s",
+                  AIC(m), BIC(m),
+                  if (is.null(m$sample)) "no aplica (MPLE exacto)"
+                  else if (isTRUE(conv)) "alcanzada" else "no declarada"))
   print(round(s$coefficients, 4))
-  list(modelo = m, etiqueta = etiqueta)
+  list(modelo = m, etiqueta = etiqueta,
+       mcmc = !is.null(m$sample), converge = conv)
 }
 
 # Modelo 1: solo densidad y atributos de nodo. Linea de base.
@@ -395,7 +409,8 @@ if (saltar_ergm) {
                estimado = round(s[, "Estimate"], 4),
                ee = round(s[, "Std. Error"], 4),
                p = signif(s[, "Pr(>|z|)"], 3),
-               aic = round(AIC(z$modelo), 1), bic = round(BIC(z$modelo), 1))
+               aic = round(AIC(z$modelo), 1), bic = round(BIC(z$modelo), 1),
+               por_mcmc = z$mcmc, converge = z$converge)
   }))
   fwrite(tabla, RUTA_ERGM)
   message("\n  tabla  -> ergm_nucleo.csv")

@@ -104,12 +104,12 @@ ok   <- sum(val$en_originales)
   datos no pueden volver a obtenerse. A esto se suma la mortalidad selectiva de
   las publicaciones. Küpfer [-@kupfer2024mortality] recupera una muestra de
   hasta 10.000 publicaciones de cada uno de los 16 conjuntos de datos que
-  compartieron identificadores en siete revistas de ciencia política, y
-  encuentra que sigue accesible el 78,34% de las publicaciones de los conjuntos
-  no sensibles frente al 36,02% de los sensibles, entendiendo por sensibles los
-  que tratan desinformación, discurso de odio, violencia o bots. La cifra de
-  los conjuntos sensibles promedia solo seis estudios, de modo que conviene
-  leerla como orden de magnitud y no como tasa establecida. El corpus que se
+  compartieron identificadores en siete revistas de ciencia política. Sigue
+  accesible el 78,34% de las publicaciones de los conjuntos no sensibles y el
+  36,02% de los sensibles, entendiendo por sensibles los que tratan
+  desinformación, discurso de odio, violencia o bots. La cifra de los
+  sensibles promedia solo seis estudios y conviene leerla como orden de
+  magnitud. El corpus que se
   presenta acá preserva contenido de cuentas hoy eliminadas o suspendidas y
   queda del lado sensible de esa distinción, porque documenta un ciclo de
   protesta con denuncias de violencia estatal.
@@ -123,7 +123,7 @@ ok   <- sum(val$en_originales)
 - **Red de retweets reconstruible día a día.** Se entrega la lista de aristas
   ponderada y la partición en comunidades de cada jornada, lo que habilita el
   análisis de cómo cambia la estructura de la conversación durante un ciclo de
-  protesta y no solo su composición agregada.
+  protesta, además de cuál es su composición agregada.
 
 - **Registro verificado de cargos públicos.** Las 171 cuentas de diputados,
   senadores, ministros, Presidente y presidentes de partido en ejercicio en
@@ -241,8 +241,8 @@ aporta 658.153 publicaciones y `#HabraConsecuencias`, 61.
 Conocer esta distribución importa para el uso, porque un análisis restringido
 a los
 términos de consigna cubre una porción distinta del corpus que uno que incluya
-los hashtags de fecha, y la @sec-contaminacion muestra que esa diferencia no es
-solo de volumen sino de contenido.
+los hashtags de fecha, y la @sec-contaminacion muestra que esa diferencia alcanza al contenido y no se
+agota en el volumen.
 
 ### Verificación de la documentación {.unnumbered}
 
@@ -258,18 +258,18 @@ participantes frente a la forma registrada en la consulta, a saber
 palabra `chadwick`.
 
 El contraste no recupera las consultas formuladas como palabra suelta
-(`INDH`, `congreso`, `Saqueos`) por estar restringido a hashtags, de modo que
+(`INDH`, `congreso`, `Saqueos`) por estar restringido a hashtags, así que
 confirma la documentación sin sustituirla.
 
 ## Lo que el volumen de un término no dice {#sec-nomedible}
 
 Un corpus construido por consulta impone un límite que conviene declarar antes
 de cualquier uso. La frecuencia de un término que figura entre las 49 consultas
-no mide cuánto se usó ese término, sino con cuánta intensidad se lo fue a
-buscar. `#ChileDesperto` aparece en 775.630 publicaciones y la frase «estallido
-social» en 7.146, pero la primera es una consulta y la segunda no, de modo que
-la razón entre ambas cifras no admite lectura sustantiva. La comparación
-legítima se da entre términos que comparten el mismo régimen de muestreo.
+mide con cuánta intensidad se lo fue a buscar y no cuánto se usó. `#ChileDesperto`
+aparece en 775.630 publicaciones y la frase «estallido social» en 7.146. Pero la
+primera es una consulta y la segunda no, y entonces la razón entre ambas cifras
+no admite lectura sustantiva. La comparación legítima se da entre términos que
+comparten el mismo régimen de muestreo.
 
 Entre los catorce términos del vocabulario del evento que no son consulta, la
 frase «estallido social» ocupa el puesto once, por debajo de «guerra»,
@@ -281,9 +281,9 @@ de 4.707 a 317. Los dos cálculos coinciden en el orden de magnitud.
 
 Hay una segunda forma del mismo problema, menos visible. Un término que no es
 consulta puede aparecer contenido dentro de una que sí lo es. La palabra
-«guerra» calza dentro de `#NoEstamosEnGuerra`, de modo que una búsqueda directa
-le atribuía 264.743 publicaciones con su máximo horario en la misma hora que el
-del hashtag. Al borrar la consulta del texto antes de buscar la palabra quedan
+«guerra» calza dentro de `#NoEstamosEnGuerra`. Una búsqueda directa le atribuía
+264.743 publicaciones, con su máximo horario en la misma hora que el del
+hashtag. Al borrar la consulta del texto antes de buscar la palabra quedan
 129.939, la mitad. Se revisaron los veintiún términos del vocabulario contra las
 49 consultas y es el único caso, pero cualquier término que se agregue exige la
 misma revisión.
@@ -386,8 +386,8 @@ La validación léxica gana nitidez al restringirla al 18 de octubre, que es el
 día para el que se conserva el texto completo. Dentro de ese día el subconjunto
 limpio presenta 12,56% de marcador chileno y 0,09% de marcador venezolano,
 mientras el material excluido presenta 0,30% y 55,88%. La distancia en el
-marcador venezolano es de tres órdenes de magnitud, y el contraste no depende de
-ninguno de los términos con que se construyó la regla de exclusión.
+marcador venezolano es de tres órdenes de magnitud. El contraste tampoco depende
+de ninguno de los términos con que se construyó la regla de exclusión.
 
 **Sobre-exclusión declarada.** La regla (b) retira toda la actividad de esas
 cuentas, incluida la que sí trata de Chile. Entre el material excluido quedan
@@ -406,12 +406,12 @@ Separarlos importa porque responden a preguntas distintas. El corpus completo
 mide la recolección y no el evento; el subconjunto limpio sostiene cualquier
 afirmación sobre Chile; las publicaciones originales son el denominador correcto
 cuando se quiere medir producción en lugar de circulación; los cortes de cuentas
-fijan el denominador de cualquier modelo de posición. El material excluido no es
-descarte, sino un corpus venezolano de las mismas fechas que sirve de control.
+fijan el denominador de cualquier modelo de posición. El material excluido sirve
+de control, porque es un corpus venezolano de las mismas fechas.
 
 ```{r}
 #| label: tbl-cortes
-#| tbl-cap: "La familia de cortes del corpus. Las unidades difieren, de modo que los tamaños no se suman entre filas."
+#| tbl-cap: "La familia de cortes del corpus. Las unidades difieren y los tamaños no se suman entre filas."
 sc <- leer("subconjuntos.csv")
 kable(sc[, .(Corte = nombre, Unidad = unidad, N = fmt(n),
              `Del corpus` = fifelse(is.na(pct_corpus), "",
@@ -422,8 +422,8 @@ kable(sc[, .(Corte = nombre, Unidad = unidad, N = fmt(n),
 Los cortes cuadran entre sí. El subconjunto limpio y el material excluido suman
 el corpus completo, la red del 18 de octubre cubre el 95,9% de las publicaciones
 de ese día y el núcleo está contenido en las cuentas de la red. La verificación
-corre junto con el cálculo, de modo que una regla que se modifique sin cuidado
-rompe la ejecución en lugar de producir una tabla silenciosamente inconsistente.
+corre junto con el cálculo. Una regla que se modifique sin cuidado rompe la
+ejecución en vez de producir una tabla inconsistente en silencio.
 
 ## Estructura de la red y clases de cuenta
 
@@ -463,8 +463,8 @@ ciudadano.
 
 ## Dónde vive cada término dentro de la red {#sec-exposicion}
 
-Las comunidades admiten una segunda lectura, que no es de volumen sino de
-posición. La advertencia de la @sec-nomedible no alcanza a esta medición, porque
+Las comunidades admiten una segunda lectura, que es de posición y no de
+volumen. La advertencia de la @sec-nomedible no alcanza a esta medición, porque
 la consulta determina cuántas publicaciones ingresan al corpus y no en qué
 vecindario de la red caen. Condicional en que un término aparezca, su reparto
 entre comunidades resulta interpretable tanto para los términos de consulta como
@@ -474,16 +474,16 @@ Se define sobre las aristas de la red del 18 de octubre un indicador por
 término, igual al número de retweets de ese par que lo contienen. La exposición
 de una cuenta es la suma del indicador sobre sus aristas incidentes. A partir de
 ella se calculan dos cantidades. La primera es la cuota de exposición que recibe
-cada comunidad dividida por la cuota de cuentas que le corresponde, de modo que
-1 señala el reparto esperado por tamaño. La segunda sigue la construcción de la
+cada comunidad dividida por la cuota de cuentas que le corresponde, donde 1
+señala el reparto esperado por tamaño. La segunda sigue la construcción de la
 paradoja de la amistad [@feld1991friends] y compara la exposición de cada cuenta
-con la exposición media de sus vecinas, lo que distingue un término que se
-difunde más allá del vecindario inmediato de uno que permanece encapsulado donde
+con la exposición media de sus vecinas. Esa comparación distingue un término que
+se difunde fuera del vecindario inmediato de uno que permanece encapsulado donde
 ya está.
 
 ```{r}
 #| label: tbl-exposicion
-#| tbl-cap: "Sobrerrepresentación de cada término por comunidad, 18 de octubre de 2019. El valor es la cuota de exposición dividida por la cuota de cuentas, de modo que 1 es el reparto esperado por tamaño."
+#| tbl-cap: "Sobrerrepresentación de cada término por comunidad, 18 de octubre de 2019. El valor es la cuota de exposición dividida por la cuota de cuentas, donde 1 es el reparto esperado por tamaño."
 ex <- leer("exposicion_comunidad.csv")
 w  <- dcast(ex, termino ~ nombre, value.var = "sobre", fill = 0)
 et <- c(estallido_social = "«estallido social»", chiledespierta = "#ChileDespierta",
@@ -501,13 +501,13 @@ kable(w[order(-get(co[1])), c("Término", co), with = FALSE],
 El resultado separa el vocabulario en dos familias. La frase «estallido social»
 alcanza una sobrerrepresentación de 6,56 en la comunidad de prensa chilena, que
 reúne el 4,9% de las cuentas, y de 0,12 en la comunidad ciudadana. Ningún otro
-término del vocabulario del evento se concentra tanto en la prensa, con la sola
-excepción parcial de `#toquedequeda`, que llega a 3,87 por tratarse de un hecho
-noticioso antes que de un nombre. `#ChileDespierta` presenta el patrón inverso,
-con 0,42 en la prensa y 2,16 en la comunidad ciudadana. El contraste da forma
-medible a una observación que la literatura sobre el período ha formulado en
-términos cualitativos, a saber que «estallido social» operó como descripción
-externa mientras quienes participaban se autodescribían de otro modo.
+término del vocabulario se concentra tanto en la prensa. La única excepción
+parcial es `#toquedequeda`, que llega a 3,87 por tratarse de un hecho noticioso
+antes que de un nombre. `#ChileDespierta` presenta el patrón inverso, con 0,42
+en la prensa y 2,16 en la comunidad ciudadana. El contraste da forma medible a
+una observación que la literatura sobre el período ha formulado en términos
+cualitativos, a saber que «estallido social» operó como descripción externa
+mientras quienes participaban se autodescribían de otro modo.
 
 La paradoja de la amistad ordena los mismos términos por alcance. El vocabulario
 de agravio se difunde ampliamente ya el 18 de octubre, con 97,2% de las cuentas
@@ -515,8 +515,8 @@ expuestas a «carabineros» o «pacos» rodeadas de vecinas más expuestas que e
 92,4% en «abuso» y 90,0% en «dignidad». Los nombres del evento se comportan al
 revés y permanecen locales, con 66,1% en `#ChileDespierta` y 45,7% en
 `#ChileDespertó`, que ese día aún circulaba dentro de vecindarios estrechos y
-recién alcanzaría su máximo la tarde del 19. El corpus permite así distinguir dos
-velocidades dentro de un mismo ciclo, una para el agravio y otra para el nombre.
+recién alcanzaría su máximo la tarde del 19. El 18 de octubre el agravio ya era
+compartido y el nombre todavía no.
 
 # Demostración de uso: dinámica temporal de los polos {#sec-polos}
 
@@ -605,7 +605,7 @@ de ese tipo no es despreciable.
 
 4. **La frecuencia de un término de consulta no es una medida de uso.** Siete
    de los términos del vocabulario del evento figuran entre las 49 consultas,
-   de modo que su volumen refleja el diseño de la recolección. Las
+   y su volumen refleja el diseño de la recolección. Las
    comparaciones de frecuencia deben restringirse a términos que compartan
    régimen de muestreo, y los recuentos de los que no son consulta son pisos
    y no totales. Véase la @sec-nomedible.
@@ -631,7 +631,7 @@ de ese tipo no es despreciable.
    ejercicio (86,5%) y 6 de 16 ministros.
 
 10. **El modelo de la @sec-ergm se estima sobre el núcleo.** Un ERGM sobre
-    56.724 nodos no es computable, de modo que los coeficientes describen la
+    56.724 nodos no es computable, y los coeficientes describen la
     estructura entre las 429 cuentas más amplificadas del 18 de octubre y no
     la red completa. La red del núcleo además es una proyección por audiencia
     compartida, no dirigida, así que no admite los términos de reciprocidad y

@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dónde vive cada palabra</title>
+<meta name="description" content="«Estallido social» circulaba en la prensa y #ChileDespierta en la calle. Medido sobre la red de retweets del 18 de octubre de 2019.">
+<meta name="author" content="Daniel Alcatruz">
+<meta property="og:title" content="Dónde vive cada palabra">
+<meta property="og:description" content="El vocabulario del estallido, ubicado dentro de la red de retweets del 18-O.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+
+<nav class="navegacion"><div class="ancho nav-caja">
+  <a class="nav-sitio" href="../">El estallido en Twitter</a>
+  <div class="nav-enlaces">
+    <a href="../">El corpus</a>
+    <a href="../metodo/">Recolección</a>
+    <a href="../red/">La red del 18-O</a>
+    <a href="../nombres/">El nombre</a>
+    <a href="../exposicion/">Dónde vive</a>
+    <a href="./" aria-current="page">Dónde vive</a>
+    <a href="../contagio/">Contagio</a>
+    <a href="../polos/">Los polos</a>
+    <a href="../politicos/">La clase política</a>
+    <a href="../codigo/">Datos y código</a>
+  </div>
+</div></nav>
+
+<main>
+
+<header class="cabecera col">
+  <p class="antetitulo">El vocabulario, ubicado en la red</p>
+  <h1>Dónde vive cada palabra</h1>
+  <p class="bajada">Contar cuántas veces aparece una palabra dice poco. Dónde aparece dice bastante más. En la red del 18 de octubre, «estallido social» circulaba casi siete veces más de lo que le tocaba entre la prensa, y <code>#ChileDespierta</code> el doble de lo que le tocaba entre la gente.</p>
+  <p class="firma"><a href="https://github.com/Alcatruz">Daniel Alcatruz</a> · 4 de diciembre de 2026</p>
+</header>
+
+<article>
+<div class="col">
+  <div class="recuadro">
+    <p><b>Por qué esta medida sí se puede hacer y la de volumen no.</b> La <a href="../nombres/">página del nombre</a> advierte que la frecuencia de un término que está entre las 49 consultas no mide su uso sino la intensidad con que se lo fue a buscar. Esa advertencia no alcanza a lo que hay acá. La consulta determina <i>cuántas</i> publicaciones entran al corpus, no <i>en qué vecindario</i> de la red caen. Condicional en que el término aparezca, su reparto entre comunidades es interpretable para los dos tipos de término.</p>
+  </div>
+
+  <h2>Cómo se mide</h2>
+  <p>Sobre la red de retweets del 18 de octubre, que tiene <b id="n-nodos">56.724</b> cuentas y <b id="n-aristas">354.123</b> aristas, cada arista lleva un contador por término: cuántos de los retweets entre esas dos cuentas lo contienen. La <b>exposición</b> de una cuenta es la suma de ese contador sobre las aristas que la tocan. Amplificar y ser amplificado exponen igual, así que no se distingue la dirección.</p>
+
+  <p>De ahí salen dos cosas. La primera es la <b>sobrerrepresentación</b>: la porción de exposición que se lleva cada comunidad dividida por la porción de cuentas que le corresponde. Uno es lo que le tocaría por tamaño; seis es seis veces más de lo que le tocaría. La segunda viene de la <a href="https://doi.org/10.1086/229693">paradoja de la amistad</a> y compara la exposición de cada cuenta con la exposición promedio de sus vecinas. Si la mayoría de las cuentas tiene vecinas más expuestas que ella, el término se está difundiendo más allá del vecindario inmediato. Si no, está encapsulado donde ya estaba.</p>
+
+  <h2>La prensa y la calle</h2>
+  <p>El resultado parte el vocabulario en dos. Hay términos que viven en la comunidad de prensa chilena, que reúne apenas el 4,9% de las cuentas de la red, y términos que viven en las comunidades ciudadanas.</p>
+</div>
+
+<figure class="ancho">
+  <div class="grafico"><div id="fig-lift" class="lienzo" role="img" aria-label="Sobrerrepresentación de cada término en la comunidad de prensa y en la ciudadana"></div></div>
+  <figcaption><b>Figura 1.</b> Sobrerrepresentación por comunidad. El valor es la porción de exposición que recibe la comunidad dividida por la porción de cuentas que tiene, de modo que la línea del 1 marca el reparto esperado por tamaño. Los términos marcados con † están entre las 49 consultas de la recolección, lo que afecta cuántas publicaciones hay pero no en qué vecindario caen.</figcaption>
+</figure>
+
+<div class="col">
+  <p>«Estallido social» llega a <b>6,56</b> en la prensa y baja a <b>0,12</b> en la comunidad ciudadana. Ningún otro término del vocabulario se concentra tanto en la prensa, con la excepción parcial de <code>#toquedequeda</code>, que llega a 3,87 porque es un hecho noticioso antes que un nombre. <code>#ChileDespierta</code> hace exactamente lo contrario: <b>0,42</b> en la prensa y <b>2,16</b> en la ciudadana.</p>
+
+  <p>Eso le pone número a una afirmación que hasta ahora se sostenía cualitativamente. La <a href="../nombres/">nota del CEP</a> sostiene que «estallido social» fue una descripción externa, de la prensa y los columnistas, mientras quienes protestaban se autodescribían de otro modo. Acá se ve con qué magnitud, y sin apoyarse en ninguna lectura de los textos.</p>
+
+  <h2>El agravio viajaba más rápido que el nombre</h2>
+  <p>La paradoja de la amistad ordena los mismos términos por alcance, y el orden tiene poco que ver con el volumen.</p>
+</div>
+
+<figure class="ancho">
+  <div class="grafico"><div id="fig-alcance" class="lienzo" role="img" aria-label="Porcentaje de cuentas expuestas cuyas vecinas están más expuestas que ellas"></div></div>
+  <figcaption><b>Figura 2.</b> Entre las cuentas que ya están expuestas a un término, qué porcentaje tiene vecinas en promedio más expuestas que ellas mismas. Valores altos indican que el término se difunde más allá del vecindario; valores bajos, que está contenido donde ya está.</figcaption>
+</figure>
+
+<div class="col">
+  <p>El vocabulario de agravio ya estaba disperso el 18 de octubre. En «carabineros» y «pacos» el <b>97,2%</b> de las cuentas expuestas tiene vecinas más expuestas que ellas; en «abuso», 92,4%; en «dignidad», 90,0%. Los nombres del evento se comportan al revés y seguían siendo locales: 66,1% en <code>#ChileDespierta</code> y <b>45,7%</b> en <code>#ChileDespertó</code>, que ese día todavía circulaba en vecindarios estrechos y recién alcanzaría su máximo la tarde del 19.</p>
+
+  <p>Dicho de otro modo, el 18 de octubre la gente ya compartía de qué se quejaba, y todavía no compartía cómo llamarlo. Son dos velocidades dentro del mismo ciclo.</p>
+
+  <h2>El mapa</h2>
+  <p>La red tiene un dibujo guardado, el mismo de <a href="../red/">la página de la red</a>. Poniendo la exposición encima se ve en qué parte del espacio vive cada término. Cada punto es una celda de la grilla con al menos tres cuentas; el color es qué porción de ellas quedó expuesta.</p>
+</div>
+
+<figure class="ancho">
+  <div class="controles">
+    <span>Término:</span>
+    <span id="botones-mapa"></span>
+  </div>
+  <div class="grafico"><div id="fig-mapa" class="lienzo" role="img" aria-label="Mapa de la red con la exposición a cada término"></div></div>
+  <figcaption><b>Figura 3.</b> La red del 18-O con la exposición al término elegido. Las posiciones son las del layout por estrés de la página de la red, agregadas a una grilla de 70 por 70 para que el navegador pueda dibujarlas. Las islas separadas de la masa central son las comunidades venezolanas, que entraron por hashtag de fecha.</figcaption>
+</figure>
+
+<div class="col">
+  <h2>Cada término, en números</h2>
+</div>
+
+<figure class="ancho">
+  <div class="tabla-envoltura"><table id="tabla-exp"><thead></thead><tbody></tbody></table></div>
+  <figcaption><b>Tabla 1.</b> Un término por fila. «Cuentas expuestas» son las que tienen al menos una arista con el término. «Alcance» es el indicador de la Figura 2. «Concentración» es el Gini de la exposición entre las cuentas expuestas, donde 1 sería todo el término en una sola cuenta.</figcaption>
+</figure>
+
+<div class="col" id="bloque-ergm" hidden>
+  <h2>¿Es real la estructura de comunidades?</h2>
+  <p>Hasta acá todo es descripción. Queda una pregunta que la descripción no contesta: la separación entre comunidades puede ser un artefacto de que unas pocas cuentas concentran toda la audiencia, y entonces lo que parece afinidad es solo tamaño. Un modelo de grafo aleatorio exponencial lo separa, porque estima la homofilia controlando por el grado de cada cuenta y por la tendencia de los triángulos a cerrarse solos.</p>
+
+  <p>No corre sobre las 56.724 cuentas. Se estima sobre el núcleo de <b id="n-nucleo">429</b> cuentas, las más amplificadas de ese día, conectadas por audiencia compartida. Y se prueba homofilia de <b>comunidad</b> y no de bloque político, porque en este corpus falta el polo de Chile Vamos y un eje ideológico no es estimable.</p>
+</div>
+
+<figure class="ancho" id="fig-ergm-caja" hidden>
+  <div class="tabla-envoltura alta"><table id="tabla-ergm"><thead></thead><tbody></tbody></table></div>
+  <figcaption><b>Tabla 2.</b> Tres modelos anidados sobre el núcleo de la red. El primero solo tiene densidad y atributos de cuenta; el segundo agrega homofilia; el tercero agrega clausura triádica. Un coeficiente positivo de <code>nodematch</code> significa que dos cuentas de la misma comunidad se conectan más de lo que explican los demás términos.</figcaption>
+</figure>
+
+<div class="col">
+  <h2>Qué queda abierto</h2>
+  <ul class="notas">
+    <li>Todo esto es un solo día. El 18 de octubre es el día en que se arma la red, pero <code>#ChileDespertó</code> explota el 19, así que su posición acá es la de la víspera y no la del momento en que se vuelve el nombre del evento. Repetir la medición sobre las redes de los dieciséis días daría la trayectoria y no la foto.</li>
+    <li>Los términos se detectan por expresión regular sobre el texto en minúsculas. «Abuso» captura «abusivo» y también «abuso de confianza», que no es lo mismo. Para un paper eso hay que codificarlo a mano sobre una muestra.</li>
+    <li>La comunidad de prensa agrupa medios y también columnistas y comentaristas, que no son lo mismo. La sobrerrepresentación de 6,56 es de ese conjunto, no de los medios formales.</li>
+    <li>El núcleo del modelo son 429 cuentas de 56.724. Los coeficientes describen la estructura entre los actores más amplificados del día, no la red completa.</li>
+  </ul>
+
+  <div class="recuadro">
+    <p><b>Procedencia de las técnicas.</b> La paradoja de la amistad y el modelo de grafo aleatorio exponencial vienen del curso de análisis de redes sociales de Ernesto Calvo. Lo que se aplica acá son las técnicas; los datos son los de este corpus. Todo sale de <code>R/22_exposicion.R</code>.</p>
+  </div>
+</div>
+
+<hr>
+<footer class="col">
+  <p>Feld, S. L. (1991). Why your friends have more friends than you do. <i>American Journal of Sociology</i>, 96(6), 1464-1477.</p>
+  <p>Datos recolectados en octubre de 2019. Código y tablas en <a href="https://github.com/Alcatruz/estallido-twitter-2019">github.com/Alcatruz/estallido-twitter-2019</a>.</p>
+</footer>
+</article>
+</main>
+
+<script src="../datos/exposicion.js"></script>
+<script src="../sitio.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-basic-dist-min@2.35.2/plotly-basic.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  var D = window.EXP, U = window.U;
+  if (!D || !U) return;
+
+  function arr(x) { return x === undefined || x === null ? [] : (Array.isArray(x) ? x : [x]); }
+
+  var ETIQ = {
+    estallido_social: "«estallido social»",
+    chiledespierta: "#ChileDespierta",
+    chiledesperto: "#ChileDespertó",
+    evasionmasiva: "#EvasiónMasiva",
+    toquedequeda: "#toquedequeda",
+    paronacional: "#ParoNacional",
+    abuso: "«abuso»",
+    cacerolazo: "«cacerolazo»",
+    dignidad: "«dignidad»",
+    represion: "«carabineros», «pacos»"
+  };
+  var CONS = {};
+  arr(D.consultas).forEach(function (k) { CONS[k] = true; });
+  function etiq(k) { return (ETIQ[k] || k) + (CONS[k] ? " †" : ""); }
+
+  var T0 = arr(D.terminos).filter(function (f) { return f.cuentas_expuestas > 0; });
+  var txt = function (id, v) { var e = document.getElementById(id); if (e) e.textContent = v; };
+  txt("n-nodos", U.num(D.n_nodos));
+  txt("n-aristas", U.num(D.n_aristas));
+  txt("n-nucleo", U.num(D.n_nucleo));
+
+  /* Figura 1: sobrerrepresentación, prensa contra ciudadana. */
+  var PRENSA = "Prensa chilena", CALLE = "Ciudadana (CL)";
+  function figLift(T) {
+    var por = {};
+    arr(D.reparto).forEach(function (r) {
+      (por[r.termino] = por[r.termino] || {})[r.nombre] = r.sobre;
+    });
+    var ks = Object.keys(por).sort(function (a, b) {
+      return (por[a][PRENSA] || 0) - (por[b][PRENSA] || 0);
+    });
+    var data = [
+      { type: "bar", orientation: "h", name: "Prensa chilena",
+        y: ks.map(etiq), x: ks.map(function (k) { return por[k][PRENSA] || 0; }),
+        marker: { color: T.izq },
+        hovertemplate: "%{y}<br>Prensa: %{x:.2f} veces lo esperado<extra></extra>" },
+      { type: "bar", orientation: "h", name: "Ciudadana",
+        y: ks.map(etiq), x: ks.map(function (k) { return por[k][CALLE] || 0; }),
+        marker: { color: T.der },
+        hovertemplate: "%{y}<br>Ciudadana: %{x:.2f} veces lo esperado<extra></extra>" }
+    ];
+    var layout = U.base(T, {
+      height: U.angosto("fig-lift") ? 520 : 480,
+      margin: { l: 150, r: 24, t: 58, b: 52 }, barmode: "group", bargap: 0.25,
+      shapes: [{ type: "line", xref: "x", yref: "paper", x0: 1, x1: 1, y0: 0, y1: 1,
+                 line: { color: T.muted, width: 1, dash: "dot" } }],
+      annotations: [{ x: 1, y: 1, xref: "x", yref: "paper", yanchor: "bottom", yshift: 2,
+                      text: "reparto esperado", showarrow: false, xanchor: "left",
+                      xshift: 4, font: { size: 10, color: T.muted } }],
+      xaxis: U.eje(T, { rangemode: "tozero", title: "Veces el reparto esperado por tamaño" }),
+      yaxis: U.eje(T, { showgrid: false, automargin: true })
+    });
+    Plotly.react("fig-lift", data, layout, U.CONFIG);
+  }
+
+  /* Figura 2: alcance según la paradoja de la amistad. */
+  function figAlcance(T) {
+    var f = T0.slice().sort(function (a, b) { return a.sobre_diagonal - b.sobre_diagonal; });
+    var data = [{
+      type: "bar", orientation: "h",
+      y: f.map(function (r) { return etiq(r.termino); }),
+      x: f.map(function (r) { return 100 * r.sobre_diagonal; }),
+      marker: { color: f.map(function (r) { return r.sobre_diagonal >= 0.9 ? T.sen : T.neutro; }) },
+      text: f.map(function (r) { return U.pct(100 * r.sobre_diagonal); }),
+      textposition: "outside", cliponaxis: false,
+      hovertemplate: "%{y}<br>%{x:.1f}% con vecinas más expuestas<br>" +
+                     "cuentas expuestas: %{customdata:,}<extra></extra>",
+      customdata: f.map(function (r) { return r.cuentas_expuestas; })
+    }];
+    var layout = U.base(T, {
+      height: U.angosto("fig-alcance") ? 440 : 420,
+      margin: { l: 150, r: 64, t: 24, b: 52 }, bargap: 0.3,
+      xaxis: U.eje(T, { range: [0, 108], title: "% de cuentas expuestas con vecinas más expuestas" }),
+      yaxis: U.eje(T, { showgrid: false, automargin: true })
+    });
+    Plotly.react("fig-alcance", data, layout, U.CONFIG);
+  }
+
+  /* Figura 3: la exposición sobre el dibujo de la red. */
+  var term = "estallido_social";
+  function figMapa(T) {
+    var m = D.mapa ? D.mapa[term] : null;
+    if (!m) return;
+    var x = arr(m.x), y = arr(m.y), n = arr(m.n), e = arr(m.e);
+    var frac = e.map(function (v, i) { return n[i] ? v / n[i] : 0; });
+    var data = [{
+      type: "scatter", mode: "markers", x: x, y: y,
+      marker: {
+        size: n.map(function (v) { return 3 + 2.4 * Math.sqrt(v); }),
+        color: frac, colorscale: [[0, T.grid], [0.5, T.sen], [1, T.izq]],
+        cmin: 0, cmax: 1, line: { width: 0 }, opacity: 0.85,
+        colorbar: { title: { text: "expuestas", font: { size: 11, color: T.ink2 } },
+                    tickformat: ".0%", thickness: 10, len: 0.6,
+                    tickfont: { size: 10, color: T.muted }, outlinewidth: 0 }
+      },
+      customdata: n.map(function (v, i) { return [v, e[i]]; }),
+      hovertemplate: "%{customdata[1]:,} de %{customdata[0]:,} cuentas expuestas<extra></extra>"
+    }];
+    var layout = U.base(T, {
+      height: U.angosto("fig-mapa") ? 420 : 540,
+      margin: { l: 16, r: 16, t: 34, b: 16 }, showlegend: false,
+      xaxis: U.eje(T, { visible: false, showgrid: false }),
+      yaxis: U.eje(T, { visible: false, showgrid: false, scaleanchor: "x", scaleratio: 1 })
+    });
+    Plotly.react("fig-mapa", data, layout, U.CONFIG);
+  }
+
+  var caja = document.getElementById("botones-mapa");
+  if (caja && D.mapa) {
+    Object.keys(D.mapa).filter(function (k) { return D.mapa[k]; }).forEach(function (k) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = etiq(k);
+      b.setAttribute("aria-pressed", String(k === term));
+      b.addEventListener("click", function () {
+        term = k;
+        Array.prototype.forEach.call(caja.querySelectorAll("button"), function (o) {
+          o.setAttribute("aria-pressed", String(o === b));
+        });
+        figMapa(U.tok());
+      });
+      caja.appendChild(b);
+    });
+  }
+
+  U.tabla("#tabla-exp", [
+    ["Término", function (f) { return etiq(f.termino); }],
+    ["Consulta", function (f) { return f.es_consulta ? "sí" : "no"; }],
+    ["Cuentas expuestas", function (f) { return U.num(f.cuentas_expuestas); }],
+    ["Comunidades", function (f) { return U.num(f.comunidades_con_el); }],
+    ["Alcance", function (f) { return U.pct(100 * f.sobre_diagonal); }],
+    ["Exposición media", function (f) { return U.num(f.exposicion_media, 2); }],
+    ["Concentración", function (f) { return U.num(f.gini_exposicion, 3); }]
+  ], T0.slice().sort(function (a, b) { return b.cuentas_expuestas - a.cuentas_expuestas; }),
+     function (f) { return f.termino === "estallido_social"; });
+
+  var fe = arr(D.ergm);
+  if (fe.length) {
+    document.getElementById("bloque-ergm").hidden = false;
+    document.getElementById("fig-ergm-caja").hidden = false;
+    U.tabla("#tabla-ergm", [
+      ["Modelo", function (f) { return f.modelo; }],
+      ["Término", function (f) { return f.termino; }],
+      ["Estimado", function (f) { return U.num(f.estimado, 3); }],
+      ["EE", function (f) { return U.num(f.ee, 3); }],
+      ["p", function (f) { return f.p < 0.001 ? "<0,001" : U.num(f.p, 3); }],
+      ["AIC", function (f) { return U.num(f.aic, 1); }]
+    ], fe, function (f) { return /nodematch\.com/.test(f.termino); });
+  }
+
+  if (!window.Plotly) return;
+  U.alRedibujar(function () {
+    var T = U.tok();
+    figLift(T); figAlcance(T); figMapa(T);
+  });
+})();
+</script>
+</body>
+</html>
