@@ -371,7 +371,10 @@ ajustar <- function(f, etiqueta) {
     return(NULL)
   }
   s <- summary(m)
-  conv <- tryCatch(is.null(m$MCMCtheta) || !isTRUE(m$failure), error = function(e) NA)
+  # ergm marca la no convergencia del MCMLE en m$estimate y en los avisos;
+  # m$failure no sirve para esto y daba TRUE siempre.
+  conv <- if (is.null(m$sample)) NA else isTRUE(m$MCMCflag == FALSE) &&
+          !isTRUE(m$iterations >= 20)
   message(sprintf("  AIC %.1f  BIC %.1f  convergencia MCMLE: %s",
                   AIC(m), BIC(m),
                   if (is.null(m$sample)) "no aplica (MPLE exacto)"
