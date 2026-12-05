@@ -1,0 +1,21 @@
+termino,politica,medio,ciudadana,total,cuota_politica,sobre_politica,cuota_medio,sobre_medio,cuota_ciudadana,sobre_ciudadana,es_consulta,agencia,tipo
+estallido_social,2,174,474,650,0.0031,5.05,0.2677,3.97,0.7292,0.78,FALSE,sin_agente,nombre del evento
+estallido,2,213,758,973,0.0021,3.37,0.2189,3.25,0.779,0.84,FALSE,sin_agente,nombre del evento
+revolucion,2,712,3801,4515,4e-04,0.73,0.1577,2.34,0.8419,0.9,FALSE,agente_prop,nombre del evento
+rebelion,0,96,601,697,0,0,0.1377,2.05,0.8623,0.93,FALSE,agente_prop,nombre del evento
+revuelta,0,44,284,328,0,0,0.1341,1.99,0.8659,0.93,FALSE,agente_prop,nombre del evento
+guerra,30,1287,11431,12748,0.0024,3.86,0.101,1.5,0.8967,0.96,FALSE,agente_ext,marco o repertorio
+marchadelmillon,6,497,4836,5339,0.0011,1.84,0.0931,1.38,0.9058,0.97,TRUE,agente_prop,marco o repertorio
+chile_desperto,3,89,935,1027,0.0029,4.8,0.0867,1.29,0.9104,0.98,FALSE,agente_prop,nombre del evento
+hash_estallido,0,8,84,92,0,0,0.087,1.29,0.913,0.98,FALSE,sin_agente,nombre del evento
+cacerolazo,6,1334,14093,15433,4e-04,0.64,0.0864,1.28,0.9132,0.98,FALSE,agente_prop,marco o repertorio
+toquedequeda,29,5392,59076,64497,4e-04,0.74,0.0836,1.24,0.9159,0.98,TRUE,agente_ext,marco o repertorio
+dignidad,4,226,2729,2959,0.0014,2.22,0.0764,1.13,0.9223,0.99,FALSE,sin_agente,marco o repertorio
+paronacional,2,1868,22770,24640,1e-04,0.13,0.0758,1.13,0.9241,0.99,TRUE,agente_prop,marco o repertorio
+noestamosenguerra,44,1949,25418,27411,0.0016,2.64,0.0711,1.06,0.9273,0.99,TRUE,agente_ext,marco o repertorio
+abuso,39,837,11966,12842,0.003,4.99,0.0652,0.97,0.9318,1,FALSE,agente_ext,marco o repertorio
+chiledesperto,45,6197,92149,98391,5e-04,0.75,0.063,0.94,0.9366,1,TRUE,agente_prop,nombre del evento
+despertamos,0,91,1370,1461,0,0,0.0623,0.92,0.9377,1.01,FALSE,agente_prop,nombre del evento
+evasionmasiva,62,5314,81561,86937,7e-04,1.17,0.0611,0.91,0.9382,1.01,TRUE,agente_prop,marco o repertorio
+chiledespierta,0,1009,15723,16732,0,0,0.0603,0.9,0.9397,1.01,FALSE,agente_prop,nombre del evento
+renunciapinera,5,3731,79905,83641,1e-04,0.1,0.0446,0.66,0.9553,1.02,TRUE,agente_ext,marco o repertorio

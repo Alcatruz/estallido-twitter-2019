@@ -1,0 +1,13 @@
+fecha,desde,hacia,dias_desde_18oct,dentro_del_corpus,nombra_estallido
+2019-10-19,Protestas en Santiago de Chile de octubre de 2019,Protestas en Chile de 2019,1,TRUE,FALSE
+2019-10-20,Protestas en Chile de 2019,Crisis en Chile de 2019,2,TRUE,FALSE
+2019-10-20,Crisis en Chile de 2019,Protestas en Chile de 2019,2,TRUE,FALSE
+2020-01-01,Protestas en Chile de 2019,Protestas en Chile de 2019-presente,75,FALSE,FALSE
+2020-01-01,Protestas en Chile de 2019-presente,Protestas en Chile de 2019-2020,75,FALSE,FALSE
+2020-01-07,Protestas en Chile de 2019-2020,Protestas en Chile contra la desigualdad,81,FALSE,FALSE
+2020-01-07,Protestas en Chile contra la desigualdad,Protestas en Chile de 2019-2020,81,FALSE,FALSE
+2020-08-08,Protestas en Chile de 2019-2020,Estallido social,295,FALSE,TRUE
+2020-11-16,Estallido social,Estallido social de Chile,395,FALSE,TRUE
+2020-11-16,Estallido social de Chile,Estallido social,395,FALSE,TRUE
+2022-05-24,Estallido social,Estallido social en Chile,949,FALSE,TRUE
+2022-05-24,Estallido social en Chile,Estallido social,949,FALSE,TRUE

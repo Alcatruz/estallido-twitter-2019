@@ -1,0 +1,21 @@
+termino,agencia,sujeto,tipo
+estallido_social,sin_agente,algo revienta,nombre del evento
+estallido,sin_agente,algo revienta,nombre del evento
+hash_estallido,sin_agente,algo revienta,nombre del evento
+chiledespierta,agente_prop,Chile despierta,nombre del evento
+chiledesperto,agente_prop,Chile despierta,nombre del evento
+chile_desperto,agente_prop,Chile despierta,nombre del evento
+despertamos,agente_prop,nosotros despertamos,nombre del evento
+revuelta,agente_prop,alguien se subleva,nombre del evento
+rebelion,agente_prop,alguien se subleva,nombre del evento
+revolucion,agente_prop,alguien derriba,nombre del evento
+guerra,agente_ext,dos bandos combaten,marco o repertorio
+noestamosenguerra,agente_ext,dos bandos combaten,marco o repertorio
+evasionmasiva,agente_prop,nosotros evadimos,marco o repertorio
+paronacional,agente_prop,nosotros paramos,marco o repertorio
+cacerolazo,agente_prop,nosotros golpeamos la olla,marco o repertorio
+marchadelmillon,agente_prop,nosotros marchamos,marco o repertorio
+renunciapinera,agente_ext,el presidente renuncia,marco o repertorio
+toquedequeda,agente_ext,la autoridad confina,marco o repertorio
+dignidad,sin_agente,una cualidad,marco o repertorio
+abuso,agente_ext,alguien abusa de otro,marco o repertorio
