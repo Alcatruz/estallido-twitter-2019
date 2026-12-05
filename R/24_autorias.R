@@ -259,10 +259,37 @@ prueba <- function(nm) {
              p = signif(b$p.value, 3))
 }
 contraste <- rbindlist(lapply(nombres, prueba))[order(-razon)]
-fwrite(contraste, file.path(RUTA_TAB, "autorias_contraste.csv"))
+contraste[, unidad := "publicaciones"]
+
+# ROBUSTEZ. Dos de los codificadores avisaron que un mismo titular aparece
+# repetido muchas veces con distinto identificador, porque varios medios
+# redifunden la misma nota. Si la cifra de autoria de medios descansara en esa
+# redundancia, seria un artefacto. Se recalcula contando cada CUENTA una sola
+# vez por termino, que es la version conservadora: ahi cada medio aporta un
+# voto y no tantos como veces haya publicado.
+uni <- unique(au[, .(termino, cl_, clase)])
+glob_u <- uni[, .N, by = clase][, cuota := N / sum(N)][]
+prueba_u <- function(nm) {
+  k <- uni[termino == nm & clase == "medio", .N]
+  n <- uni[termino == nm, .N]
+  if (!n) return(NULL)
+  p0 <- glob_u[clase == "medio", cuota]
+  b  <- binom.test(k, n, p0)
+  data.table(termino = nm, autorias = n, de_medios = k,
+             pct = round(100 * k / n, 1), esperado_pct = round(100 * p0, 1),
+             razon = round((k / n) / p0, 2),
+             ic_baja = round(b$conf.int[1] / p0, 2),
+             ic_alta = round(b$conf.int[2] / p0, 2),
+             p = signif(b$p.value, 3), unidad = "cuentas distintas")
+}
+contraste_u <- rbindlist(lapply(nombres, prueba_u))[order(-razon)]
+
+fwrite(rbind(contraste, contraste_u), file.path(RUTA_TAB, "autorias_contraste.csv"))
 message("  tabla  -> autorias_contraste.csv")
-message("\n== Autoria de medios, con intervalo de confianza ==")
-print(contraste)
+message("\n== Autoria de medios, por publicacion ==")
+print(contraste[, !"unidad"])
+message("\n== Lo mismo contando cada cuenta una sola vez (robustez) ==")
+print(contraste_u[, !"unidad"])
 
 fwrite(res2, file.path(RUTA_TAB, "autorias_resumen.csv"))
 message("  tabla  -> autorias_resumen.csv")

@@ -1,10 +1,19 @@
-termino,autorias,de_medios,pct,esperado_pct,razon,ic_baja,ic_alta,p
-estallido_social,650,174,26.8,6.7,3.97,3.47,4.51,2.26e-56
-revolucion,4515,712,15.8,6.7,2.34,2.19,2.5,5.5e-97
-rebelion,697,96,13.8,6.7,2.05,1.68,2.46,4.05e-11
-revuelta,328,44,13.4,6.7,1.99,1.47,2.61,1.34e-05
-hash_estallido,92,8,8.7,6.7,1.29,0.57,2.44,0.405
-chile_desperto,1027,89,8.7,6.7,1.29,1.04,1.57,0.0177
-chiledesperto,98391,6197,6.3,6.7,0.94,0.91,0.96,3.62e-08
-despertamos,1461,91,6.2,6.7,0.92,0.75,1.13,0.465
-chiledespierta,16732,1009,6,6.7,0.9,0.84,0.95,0.000241
+termino,autorias,de_medios,pct,esperado_pct,razon,ic_baja,ic_alta,p,unidad
+estallido_social,650,174,26.8,6.7,3.97,3.47,4.51,2.26e-56,publicaciones
+revolucion,4515,712,15.8,6.7,2.34,2.19,2.5,5.5e-97,publicaciones
+rebelion,697,96,13.8,6.7,2.05,1.68,2.46,4.05e-11,publicaciones
+revuelta,328,44,13.4,6.7,1.99,1.47,2.61,1.34e-05,publicaciones
+hash_estallido,92,8,8.7,6.7,1.29,0.57,2.44,0.405,publicaciones
+chile_desperto,1027,89,8.7,6.7,1.29,1.04,1.57,0.0177,publicaciones
+chiledesperto,98391,6197,6.3,6.7,0.94,0.91,0.96,3.62e-08,publicaciones
+despertamos,1461,91,6.2,6.7,0.92,0.75,1.13,0.465,publicaciones
+chiledespierta,16732,1009,6,6.7,0.9,0.84,0.95,0.000241,publicaciones
+estallido_social,501,106,21.2,6.1,3.45,2.88,4.08,4.33e-29,cuentas distintas
+hash_estallido,50,7,14,6.1,2.29,0.95,4.36,0.0319,cuentas distintas
+revolucion,3092,409,13.2,6.1,2.16,1.97,2.36,3.62e-47,cuentas distintas
+revuelta,281,34,12.1,6.1,1.98,1.39,2.69,0.000156,cuentas distintas
+rebelion,461,46,10,6.1,1.63,1.21,2.14,0.00126,cuentas distintas
+chile_desperto,960,84,8.8,6.1,1.43,1.15,1.75,0.0012,cuentas distintas
+despertamos,1349,78,5.8,6.1,0.94,0.75,1.17,0.65,cuentas distintas
+chiledespierta,9975,561,5.6,6.1,0.92,0.85,0.99,0.0368,cuentas distintas
+chiledesperto,39605,2156,5.4,6.1,0.89,0.85,0.93,8.76e-09,cuentas distintas
