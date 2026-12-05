@@ -49,8 +49,14 @@ leer_cod <- function(f) {
   x[, lapply(.SD, function(v) if (is.character(v)) trimws(tolower(v)) else v)]
 }
 
-cod <- rbindlist(lapply(sprintf("codificado%d.csv", 1:4), leer_cod))
-cat(sprintf("Codificadas: %d de 650\n", nrow(cod)))
+hay <- sprintf("codificado%d.csv", 1:4)
+hay <- hay[file.exists(file.path(LOTES, hay))]
+if (!length(hay)) stop("No hay ningun lote codificado en ", LOTES)
+cod <- rbindlist(lapply(hay, leer_cod))
+cat(sprintf("Lotes leidos: %s\n", paste(hay, collapse = ", ")))
+cat(sprintf("Codificadas: %d de 650 (%.1f%%)\n", nrow(cod), 100 * nrow(cod) / 650))
+if (nrow(cod) < 650)
+  warning("Faltan lotes. Las cifras son parciales y no deben citarse.")
 stopifnot(!anyDuplicated(cod$status_id))
 
 clave <- fread("data/processed/autorias_estallido_clave.csv", encoding = "UTF-8",
@@ -69,16 +75,33 @@ stopifnot(!anyNA(d$registro), !anyNA(d$voz))
 # 1. Fiabilidad entre codificadores
 # ---------------------------------------------------------------------------
 #
-# Kappa de Cohen a mano, para no depender de un paquete por dos lineas. Mide
-# el acuerdo por encima del que se obtendria por azar dadas las marginales de
-# cada codificador.
-kappa_cohen <- function(a, b) {
+# Tres estadisticos, no uno, y conviene saber por que.
+#
+# El kappa de Cohen descuenta el acuerdo esperado por azar dadas las
+# marginales de cada codificador. Tiene un defecto conocido, la paradoja del
+# kappa: cuando una categoria domina, el acuerdo esperado por azar se vuelve
+# altisimo y el kappa se desploma aunque los codificadores coincidan en casi
+# todo. Aca pasa exactamente eso, porque "constatacion" se lleva el 94% de las
+# filas, de modo que informar solo el kappa daria una impresion falsa de
+# codificacion pobre.
+#
+# Por eso van tambien el acuerdo observado, que es la cifra cruda, y el AC1 de
+# Gwet, que esta construido justamente para marginales desbalanceadas y no
+# sufre la paradoja. Para una variable equilibrada los tres coinciden; cuando
+# divergen, la divergencia misma es informacion sobre la distribucion.
+concordancia <- function(a, b) {
   niv <- sort(union(unique(a), unique(b)))
   t <- table(factor(a, niv), factor(b, niv))
-  n <- sum(t)
+  n <- sum(t); k <- length(niv)
   po <- sum(diag(t)) / n
-  pe <- sum(rowSums(t) / n * colSums(t) / n)
-  list(n = n, acuerdo = po, kappa = (po - pe) / (1 - pe), tabla = t)
+  pe_k <- sum(rowSums(t) / n * colSums(t) / n)             # Cohen
+  pi <- (rowSums(t) / n + colSums(t) / n) / 2
+  pe_g <- if (k > 1) sum(pi * (1 - pi)) / (k - 1) else 0   # Gwet
+  list(n = n, acuerdo = po, categorias = k,
+       kappa = (po - pe_k) / (1 - pe_k),
+       ac1   = (po - pe_g) / (1 - pe_g),
+       pabak = 2 * po - 1,
+       tabla = t)
 }
 
 f2 <- leer_cod("codificado_fiabilidad.csv")
@@ -88,16 +111,22 @@ comun <- merge(cod[, .(status_id, registro_1 = registro, voz_1 = voz)],
 cat(sprintf("Subconjunto de fiabilidad: %d publicaciones codificadas dos veces\n",
             nrow(comun)))
 
-kr <- kappa_cohen(comun$registro_1, comun$registro_2)
-kv <- kappa_cohen(comun$voz_1, comun$voz_2)
+kr <- concordancia(comun$registro_1, comun$registro_2)
+kv <- concordancia(comun$voz_1, comun$voz_2)
 fiab <- data.table(
   variable = c("registro", "voz"),
   n = c(kr$n, kv$n),
+  categorias = c(kr$categorias, kv$categorias),
   acuerdo = round(c(kr$acuerdo, kv$acuerdo), 3),
-  kappa = round(c(kr$kappa, kv$kappa), 3))
+  kappa_cohen = round(c(kr$kappa, kv$kappa), 3),
+  ac1_gwet = round(c(kr$ac1, kv$ac1), 3),
+  pabak = round(c(kr$pabak, kv$pabak), 3))
 fwrite(fiab, file.path(RUTA_TAB, "registro_fiabilidad.csv"))
 message("  tabla  -> registro_fiabilidad.csv")
 print(fiab)
+message("\nEl kappa de 'registro' es bajo pese a un acuerdo del 95%% porque una")
+message("categoria se lleva casi todo. Para ese caso el AC1 es el estadistico")
+message("adecuado y es el que conviene informar, con el acuerdo observado al lado.")
 cat("\nDesacuerdos en registro:\n"); print(kr$tabla)
 cat("\nDesacuerdos en voz:\n");      print(kv$tabla)
 
@@ -132,6 +161,21 @@ fwrite(dcast(reg, registro ~ clase, value.var = "N", fill = 0),
 message("  tabla  -> registro_por_clase.csv")
 message("\n== Registro por clase de cuenta ==")
 print(dcast(reg, registro ~ clase, value.var = "N", fill = 0))
+
+# El corte que importa. La frase entra al corpus el 15 de octubre, tres dias
+# antes del 18, y la pregunta es si esos usos previos son advertencia. Si lo
+# son y los posteriores son constatacion, el giro de referente queda fechado.
+d[, tramo := fifelse(dia < as.Date("2019-10-18"), "antes del 18",
+              fifelse(dia == as.Date("2019-10-18"), "18 de octubre", "despues del 18"))]
+tr <- dcast(d[, .N, by = .(tramo, registro)], tramo ~ registro,
+            value.var = "N", fill = 0)
+setcolorder(tr, c("tramo", intersect(c("advertencia", "constatacion", "metalinguistico",
+                                       "ajeno", "indeterminado"), names(tr))))
+tr <- tr[match(c("antes del 18", "18 de octubre", "despues del 18"), tramo, nomatch = 0)]
+fwrite(tr, file.path(RUTA_TAB, "registro_por_tramo.csv"))
+message("  tabla  -> registro_por_tramo.csv")
+message("\n== Registro antes y despues del 18 de octubre ==")
+print(tr)
 
 dia <- d[, .N, by = .(dia, registro)]
 w <- dcast(dia, dia ~ registro, value.var = "N", fill = 0)
