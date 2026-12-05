@@ -362,19 +362,22 @@ ctrl <- control.ergm(MCMC.burnin = 50000, MCMC.interval = 4000,
                      MCMLE.termination = "Hotelling",
                      parallel = 0, seed = SEMILLA)
 
-ajustar <- function(f, etiqueta) {
+ajustar <- function(f, etiqueta, init = NULL, ctl = ctrl) {
   if (saltar_ergm) return(NULL)
   message("\n--- ", etiqueta, " ---")
-  m <- try(ergm(f, control = ctrl, verbose = FALSE), silent = TRUE)
+  m <- try(if (is.null(init)) ergm(f, control = ctl, verbose = FALSE)
+           else ergm(f, control = ctl, eval.loglik = TRUE, verbose = FALSE,
+                     offset.coef = NULL, init = init), silent = TRUE)
   if (inherits(m, "try-error")) {
     message("  no converge: ", trimws(as.character(m)))
     return(NULL)
   }
   s <- summary(m)
-  # ergm marca la no convergencia del MCMLE en m$estimate y en los avisos;
-  # m$failure no sirve para esto y daba TRUE siempre.
-  conv <- if (is.null(m$sample)) NA else isTRUE(m$MCMCflag == FALSE) &&
-          !isTRUE(m$iterations >= 20)
+  # Si el MCMLE agota las iteraciones sin cerrar, ergm lo deja en
+  # m$iterations igual al maximo del control. m$failure no sirve para esto
+  # y devolvia TRUE siempre, que fue el error de la primera version.
+  conv <- if (is.null(m$sample)) NA
+          else !isTRUE(m$iterations >= ctl$MCMLE.maxit)
   message(sprintf("  AIC %.1f  BIC %.1f  convergencia MCMLE: %s",
                   AIC(m), BIC(m),
                   if (is.null(m$sample)) "no aplica (MPLE exacto)"
@@ -395,10 +398,35 @@ m2 <- ajustar(net ~ edges + nodecov("laud") + nodefactor("clase") +
 # Modelo 3: con clausura triadica. La pregunta es si la homofilia de comunidad
 # sobrevive al control, o si lo que parecia homofilia era solo que los
 # triangulos cierran solos.
-m3 <- ajustar(net ~ edges + nodecov("laud") + nodefactor("clase") +
-                nodematch("com_f", diff = TRUE) + nodematch("clase") +
-                gwesp(0.25, fixed = TRUE),
-              "3. + clausura triadica")
+F3 <- net ~ edges + nodecov("laud") + nodefactor("clase") +
+        nodematch("com_f", diff = TRUE) + nodematch("clase") +
+        gwesp(0.25, fixed = TRUE)
+m3 <- ajustar(F3, "3. + clausura triadica")
+
+# Reanudacion. Si el MCMLE agota las iteraciones, el propio aviso de ergm
+# dice que se puede continuar pasando los coeficientes como init. Se hace una
+# sola vez, con mas burnin y mas muestra, y se informa el resultado tal cual.
+# Si tampoco cierra, se conserva la estimacion del primer intento y la tabla
+# la marca como no convergida: una estimacion provisoria informada como tal es
+# preferible a un modelo mas pobre que si cierra.
+if (!is.null(m3) && identical(m3$converge, FALSE)) {
+  message("\nEl modelo 3 no cerro. Se reanuda desde su propia estimacion.")
+  ctrl2 <- control.ergm(MCMC.burnin = 100000, MCMC.interval = 8000,
+                        MCMC.samplesize = 12000, MCMLE.maxit = 15,
+                        MCMLE.termination = "Hotelling",
+                        parallel = 0, seed = SEMILLA)
+  m3b <- ajustar(F3, "3. + clausura triadica (reanudado)",
+                 init = coef(m3$modelo), ctl = ctrl2)
+  if (!is.null(m3b)) {
+    if (identical(m3b$converge, TRUE)) {
+      message("  La reanudacion cerro. Se usa esta estimacion.")
+      m3b$etiqueta <- "3. + clausura triadica"
+      m3 <- m3b
+    } else {
+      message("  La reanudacion tampoco cerro. Se conserva el primer ajuste.")
+    }
+  }
+}
 
 mods <- Filter(Negate(is.null), list(m1, m2, m3))
 if (saltar_ergm) {

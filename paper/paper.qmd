@@ -518,6 +518,68 @@ revés y permanecen locales, con 66,1% en `#ChileDespierta` y 45,7% en
 recién alcanzaría su máximo la tarde del 19. El 18 de octubre el agravio ya era
 compartido y el nombre todavía no.
 
+## Un modelo de la estructura del núcleo {#sec-ergm}
+
+Todo lo anterior describe. Queda sin contestar si la separación entre
+comunidades es algo más que el efecto de que unas pocas cuentas concentren la
+audiencia. Dos cuentas muy amplificadas comparten público con casi todo el
+mundo, y entonces lo que parece afinidad puede ser tamaño. Un modelo de grafo
+aleatorio exponencial separa las dos cosas, porque estima la homofilia
+controlando por el tamaño de audiencia de cada cuenta y por la tendencia de los
+triángulos a cerrarse solos [@snijders2006new; @hunter2007curved]. Se ajusta con
+el paquete `ergm` [@hunter2008ergm].
+
+El modelo no es computable sobre 56.724 nodos. Se estima sobre el núcleo de 429
+cuentas de la @tbl-cortes, que son las más amplificadas del 18 de octubre
+conectadas por audiencia compartida. Esa red no es dirigida, así que no admite
+los términos de reciprocidad ni de grado de entrada y de salida que serían
+naturales en una red de retweets. Y la homofilia que se prueba es de comunidad y
+de clase de cuenta, porque en este corpus falta el polo de Chile Vamos y un eje
+ideológico no resulta estimable.
+
+```{r}
+#| label: tbl-ergm
+#| tbl-cap: "Tres modelos anidados sobre el núcleo de 429 cuentas. Un coeficiente positivo de nodematch indica que dos cuentas del mismo grupo se conectan más de lo que explican los demás términos."
+eg <- leer("ergm_nucleo.csv")
+nm <- c(edges = "Densidad", nodecov.laud = "Audiencia (log)",
+        nodefactor.clase.medio = "Clase medio", nodefactor.clase.politica = "Clase política",
+        nodematch.com_f.1 = "Homofilia comunidad 1", nodematch.com_f.2 = "Homofilia comunidad 2",
+        nodematch.com_f.resto = "Homofilia resto", nodematch.clase = "Homofilia de clase",
+        gwesp.fixed.0.25 = "Clausura triádica (gwesp)")
+eg[, Término := fifelse(is.na(nm[termino]), termino, nm[termino])]
+eg[, mod := substr(modelo, 1, 1)]
+eg[, celda := paste0(format(round(estimado, 2), decimal.mark = ","),
+                     fifelse(p < 0.001, "***", fifelse(p < 0.01, "**",
+                      fifelse(p < 0.05, "*", ""))),
+                     " (", format(round(ee, 3), decimal.mark = ","), ")")]
+w <- dcast(eg, Término ~ mod, value.var = "celda", fill = "")
+setnames(w, c("1", "2", "3"), c("Modelo 1", "Modelo 2", "Modelo 3"))
+w <- w[match(c(nm, setdiff(w$Término, nm)), w$Término, nomatch = 0)]
+aic <- unique(eg[, .(mod, aic)])[order(mod)]
+fa <- function(x) formatC(x, format = "f", digits = 1, big.mark = ".", decimal.mark = ",")
+w <- rbind(w, data.table(Término = "AIC", `Modelo 1` = fa(aic$aic[1]),
+                         `Modelo 2` = fa(aic$aic[2]), `Modelo 3` = fa(aic$aic[3])))
+kable(w, align = "lrrr", booktabs = TRUE)
+```
+
+Los dos primeros modelos no contienen términos dependientes entre díadas, así
+que su pseudoverosimilitud coincide con la verosimilitud y la estimación es
+exacta. El tercero sí la contiene y se resuelve por Monte Carlo.
+
+La homofilia de comunidad resulta grande. En el segundo modelo los coeficientes
+de `nodematch` van de 2,33 a 3,26, que en escala de odds multiplican por entre
+10 y 26 la probabilidad relativa de que dos cuentas del mismo grupo compartan
+público. Al agregar la clausura triádica caen a entre 1,25 y 2,28, o sea un
+factor de entre 3,5 y 9,8, y siguen siendo grandes y significativos. Cerca de la
+mitad de lo que el segundo modelo atribuía a la comunidad era clausura. La otra
+mitad no.
+
+Dos reservas. El tercer modelo no alcanzó la convergencia del MCMLE en veinte
+iteraciones, así que sus coeficientes se informan como provisorios y sus errores
+estándar no son fiables.
+Y el núcleo son 429 cuentas de 56.724, o sea los actores más amplificados de ese
+día y no la red completa.
+
 # Demostración de uso: dinámica temporal de los polos {#sec-polos}
 
 Para ilustrar qué tipo de preguntas admiten las anotaciones entregadas, se
@@ -533,7 +595,7 @@ publicaciones, lo que neutraliza la fuerte variación de volumen entre días. Se
 `#ChileSomosTodos`, pese a sus 136.888 apariciones, por haber sido empleado por
 ambas partes como consigna de unidad; asignarlo a un polo sería arbitrario.
 
-La segunda es de actores: cuentas del registro de cargos de cada coalición que
+La segunda es de actores, o sea cuentas del registro de cargos de cada coalición que
 aparecen cada día, publicando o siendo amplificadas.
 
 La tercera es estructural. Se reconstruye la red de retweets de cada uno de los
@@ -566,8 +628,7 @@ kable(t[, .(Día = format(as.Date(dia), "%d-%b"), `Nodos` = fmt(nodos),
 
 El polo progobierno desaparece dos veces. El 12 de octubre, antes del
 estallido, constituía el 20,7% de la red y sus consignas superaban a las
-opositoras. Entre el 13 y el 19 de octubre deja de existir como estructura:
-ninguna comunidad progobierno en siete días consecutivos. Reaparece el 20 y el
+opositoras. Entre el 13 y el 19 de octubre deja de existir como estructura, sin ninguna comunidad progobierno en siete días consecutivos. Reaparece el 20 y el
 21, durante el estado de emergencia y los saqueos, alcanzando el 18,6% de la
 red y su máximo absoluto de consignas, y desde el 22 de octubre no vuelve a
 formar comunidad en ningún día.
@@ -575,13 +636,13 @@ formar comunidad en ningún día.
 En el conjunto del corpus las consignas progobierno suman 31.431 publicaciones
 (0,51%) frente a 1.405.307 antigobierno (22,96%).
 
-Un resultado colateral merece atención: la modularidad de la red diaria
+Un resultado colateral merece atención. La modularidad de la red diaria
 decrece de forma sostenida, de 0,706 el 17 de octubre a valores entre 0,356 y
 0,383 en los últimos días. La red se vuelve *menos* dividida conforme avanza el
 ciclo, lo que sugiere un funcionamiento unificador y no polarizante del
 episodio, al menos dentro de lo que este corpus captura.
 
-Este resultado debe leerse con una advertencia: la clasificación es léxica y no
+Este resultado debe leerse con una advertencia. La clasificación es léxica y no
 ideológica. Una cuenta que cite una consigna progobierno para ridiculizarla
 queda contabilizada en ese polo, y con 31.431 publicaciones en total un sesgo
 de ese tipo no es despreciable.
@@ -640,14 +701,14 @@ de ese tipo no es despreciable.
 # Declaración ética
 
 El corpus contiene publicaciones que eran públicas al momento de su emisión. Se
-aplica seudonimización diferenciada: las cuentas de cargos públicos conservan su
+aplica seudonimización diferenciada. Las cuentas de cargos públicos conservan su
 identificador, por tratarse de actuación pública de figuras públicas y porque su
 trazabilidad es condición del valor analítico; las restantes se sustituyen por
 un resumen criptográfico estable con sal. La antigüedad de cuenta se publica en
 años y el número de seguidores en órdenes de magnitud, pues su combinación
 exacta permite la reidentificación.
 
-Se reconoce una tensión irresoluble: el valor archivístico del corpus proviene
+Se reconoce una tensión irresoluble. El valor archivístico del corpus proviene
 de preservar material que ya no existe en la plataforma, y esa misma propiedad
 constituye el problema de privacidad, en particular respecto de usuarios que
 eliminaron sus cuentas con posterioridad. La distinción por condición de figura
