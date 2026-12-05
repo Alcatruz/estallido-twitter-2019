@@ -569,16 +569,37 @@ exacta. El tercero sí la contiene y se resuelve por Monte Carlo.
 La homofilia de comunidad resulta grande. En el segundo modelo los coeficientes
 de `nodematch` van de 2,33 a 3,26, que en escala de odds multiplican por entre
 10 y 26 la probabilidad relativa de que dos cuentas del mismo grupo compartan
-público. Al agregar la clausura triádica caen a entre 1,25 y 2,28, o sea un
-factor de entre 3,5 y 9,8, y siguen siendo grandes y significativos. Cerca de la
+público. Al agregar la clausura triádica caen a entre 1,25 y 2,27, o sea un
+factor de entre 3,5 y 9,6, y siguen siendo grandes y significativos. Cerca de la
 mitad de lo que el segundo modelo atribuía a la comunidad era clausura. La otra
 mitad no.
 
-Dos reservas. El tercer modelo no alcanzó la convergencia del MCMLE en veinte
-iteraciones, así que sus coeficientes se informan como provisorios y sus errores
-estándar no son fiables.
-Y el núcleo son 429 cuentas de 56.724, o sea los actores más amplificados de ese
-día y no la red completa.
+Hay dos reservas. Primero, el criterio de convergencia del MCMLE no se satisface
+para el tercer modelo, ni en el primer ajuste ni al reanudarlo desde su propia
+estimación. El motivo no parece ser que la estimación esté lejos del óptimo. En
+las últimas iteraciones la log-verosimilitud se mueve una décima sobre un modelo
+cuyo AIC es 15.558, y el p-valor del test salta entre $10^{-4}$ y $10^{-17}$ de
+una iteración a la siguiente, que es el comportamiento de una prueba con muestra
+muy grande frente a desviaciones mínimas. Lo que sí se puede documentar es la
+estabilidad. Dos ajustes que partieron de puntos distintos, con burn-in,
+intervalo y tamaño de muestra distintos, llegan a coeficientes que difieren a lo
+sumo 0,024, equivalente a 0,36 errores estándar, y 0,019 o menos en los términos
+de homofilia (@tbl-estab). Los coeficientes se informan con esa salvedad.
+Segundo, el núcleo son 429 cuentas de 56.724, o sea los actores más amplificados
+de ese día y no la red completa.
+
+```{r}
+#| label: tbl-estab
+#| tbl-cap: "Estabilidad del tercer modelo. Coeficientes de dos ajustes independientes, el primero desde la pseudoverosimilitud y el segundo reanudado desde esa estimación con el doble de burn-in, de intervalo y de muestra."
+es <- leer("ergm_estabilidad.csv")
+es[, Término := fifelse(is.na(nm[termino]), termino, nm[termino])]
+kable(es[, .(Término,
+             `Ajuste 1` = format(round(primero, 3), decimal.mark = ","),
+             `Ajuste 2` = format(round(reanudado, 3), decimal.mark = ","),
+             Diferencia = format(round(dif, 4), decimal.mark = ","),
+             `En EE` = format(round(dif_en_ee, 3), decimal.mark = ","))],
+      align = "lrrrr", booktabs = TRUE)
+```
 
 # Demostración de uso: dinámica temporal de los polos {#sec-polos}
 

@@ -1,22 +1,22 @@
 modelo,termino,estimado,ee,p,aic,bic,por_mcmc,converge
-1. grado y atributos,edges,-9.5476,0.1842,0,19493.2,19530.9,FALSE,TRUE
-1. grado y atributos,nodecov.laud,0.4889,0.0149,1.07e-236,19493.2,19530.9,FALSE,TRUE
-1. grado y atributos,nodefactor.clase.medio,0.0109,0.0536,0.839,19493.2,19530.9,FALSE,TRUE
-1. grado y atributos,nodefactor.clase.politica,0.0962,0.076,0.206,19493.2,19530.9,FALSE,TRUE
-2. + homofilia,edges,-12.2687,0.2256,0,17348,17423.4,FALSE,TRUE
-2. + homofilia,nodecov.laud,0.5173,0.0159,2.53e-232,17348,17423.4,FALSE,TRUE
-2. + homofilia,nodefactor.clase.medio,0.5574,0.0678,1.96e-16,17348,17423.4,FALSE,TRUE
-2. + homofilia,nodefactor.clase.politica,0.6663,0.0927,6.58e-13,17348,17423.4,FALSE,TRUE
-2. + homofilia,nodematch.com_f.1,2.3422,0.072,3.37e-232,17348,17423.4,FALSE,TRUE
-2. + homofilia,nodematch.com_f.2,2.3267,0.0756,6.8e-208,17348,17423.4,FALSE,TRUE
-2. + homofilia,nodematch.com_f.resto,3.2576,0.1495,3.33e-105,17348,17423.4,FALSE,TRUE
-2. + homofilia,nodematch.clase,0.7878,0.0854,2.81e-20,17348,17423.4,FALSE,TRUE
-3. + clausura triadica,edges,-9.5201,0.1793,0,15552,15636.8,TRUE,FALSE
-3. + clausura triadica,nodecov.laud,0.1906,0.0124,3.5e-53,15552,15636.8,TRUE,FALSE
-3. + clausura triadica,nodefactor.clase.medio,0.3957,0.0511,9.58e-15,15552,15636.8,TRUE,FALSE
-3. + clausura triadica,nodefactor.clase.politica,0.4556,0.0659,4.64e-12,15552,15636.8,TRUE,FALSE
-3. + clausura triadica,nodematch.com_f.1,1.2481,0.0506,3.97e-134,15552,15636.8,TRUE,FALSE
-3. + clausura triadica,nodematch.com_f.2,1.3997,0.053,1.87e-153,15552,15636.8,TRUE,FALSE
-3. + clausura triadica,nodematch.com_f.resto,2.2842,0.0723,4.44e-219,15552,15636.8,TRUE,FALSE
-3. + clausura triadica,nodematch.clase,0.6009,0.0738,3.78e-16,15552,15636.8,TRUE,FALSE
-3. + clausura triadica,gwesp.fixed.0.25,1.8519,0.064,7.6e-184,15552,15636.8,TRUE,FALSE
+1. grado y atributos,edges,-9.5476,0.1842,0,19493.2,19530.9,FALSE,
+1. grado y atributos,nodecov.laud,0.4889,0.0149,1.07e-236,19493.2,19530.9,FALSE,
+1. grado y atributos,nodefactor.clase.medio,0.0109,0.0536,0.839,19493.2,19530.9,FALSE,
+1. grado y atributos,nodefactor.clase.politica,0.0962,0.076,0.206,19493.2,19530.9,FALSE,
+2. + homofilia,edges,-12.2687,0.2256,0,17348,17423.4,FALSE,
+2. + homofilia,nodecov.laud,0.5173,0.0159,2.53e-232,17348,17423.4,FALSE,
+2. + homofilia,nodefactor.clase.medio,0.5574,0.0678,1.96e-16,17348,17423.4,FALSE,
+2. + homofilia,nodefactor.clase.politica,0.6663,0.0927,6.58e-13,17348,17423.4,FALSE,
+2. + homofilia,nodematch.com_f.1,2.3422,0.072,3.37e-232,17348,17423.4,FALSE,
+2. + homofilia,nodematch.com_f.2,2.3267,0.0756,6.8e-208,17348,17423.4,FALSE,
+2. + homofilia,nodematch.com_f.resto,3.2576,0.1495,3.33e-105,17348,17423.4,FALSE,
+2. + homofilia,nodematch.clase,0.7878,0.0854,2.81e-20,17348,17423.4,FALSE,
+3. + clausura triadica,edges,-9.5254,0.1857,0,15558.4,15643.3,TRUE,FALSE
+3. + clausura triadica,nodecov.laud,0.1897,0.0136,3.28e-44,15558.4,15643.3,TRUE,FALSE
+3. + clausura triadica,nodefactor.clase.medio,0.4019,0.0499,8.09e-16,15558.4,15643.3,TRUE,FALSE
+3. + clausura triadica,nodefactor.clase.politica,0.4795,0.0658,3.09e-13,15558.4,15643.3,TRUE,FALSE
+3. + clausura triadica,nodematch.com_f.1,1.2514,0.0552,6.62e-114,15558.4,15643.3,TRUE,FALSE
+3. + clausura triadica,nodematch.com_f.2,1.3988,0.0543,1.73e-146,15558.4,15643.3,TRUE,FALSE
+3. + clausura triadica,nodematch.com_f.resto,2.2655,0.0775,6.41e-188,15558.4,15643.3,TRUE,FALSE
+3. + clausura triadica,nodematch.clase,0.6169,0.0709,3.21e-18,15558.4,15643.3,TRUE,FALSE
+3. + clausura triadica,gwesp.fixed.0.25,1.8509,0.0651,4.86e-178,15558.4,15643.3,TRUE,FALSE

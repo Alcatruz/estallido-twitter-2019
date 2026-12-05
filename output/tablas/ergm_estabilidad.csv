@@ -1,0 +1,10 @@
+termino,primero,reanudado,ee,dif,dif_en_ee
+edges,-9.5201,-9.5254,0.1857,-0.0053,0.029
+nodecov.laud,0.1906,0.1897,0.0136,-9e-04,0.066
+nodefactor.clase.medio,0.3957,0.4019,0.0499,0.0062,0.124
+nodefactor.clase.politica,0.4556,0.4795,0.0658,0.0239,0.363
+nodematch.com_f.1,1.2481,1.2514,0.0552,0.0033,0.06
+nodematch.com_f.2,1.3997,1.3988,0.0543,-9e-04,0.017
+nodematch.com_f.resto,2.2842,2.2655,0.0775,-0.0187,0.241
+nodematch.clase,0.6009,0.6169,0.0709,0.016,0.226
+gwesp.fixed.0.25,1.8519,1.8509,0.0651,-0.001,0.015

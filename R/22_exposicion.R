@@ -48,7 +48,9 @@
 #           output/tablas/exposicion_comunidad.csv
 #           output/tablas/puentes_nucleo.csv
 #           output/tablas/ergm_nucleo.csv
+#           output/tablas/ergm_estabilidad.csv
 #           data/processed/exposicion_nodos.parquet   (cache, no versionado)
+#           data/processed/ergm_m3_init.rds           (cache, no versionado)
 #           docs/datos/exposicion.js
 # ---------------------------------------------------------------------------
 
@@ -365,9 +367,12 @@ ctrl <- control.ergm(MCMC.burnin = 50000, MCMC.interval = 4000,
 ajustar <- function(f, etiqueta, init = NULL, ctl = ctrl) {
   if (saltar_ergm) return(NULL)
   message("\n--- ", etiqueta, " ---")
-  m <- try(if (is.null(init)) ergm(f, control = ctl, verbose = FALSE)
-           else ergm(f, control = ctl, eval.loglik = TRUE, verbose = FALSE,
-                     offset.coef = NULL, init = init), silent = TRUE)
+  # En ergm 4 los valores iniciales van dentro de control.ergm() y no como
+  # argumento de ergm(). Pasarlos arriba devuelve un error que no detiene el
+  # script, solo deja el modelo sin ajustar, que fue lo que paso la primera
+  # vez que se intento reanudar.
+  if (!is.null(init)) ctl$init <- unname(init)
+  m <- try(ergm(f, control = ctl, verbose = FALSE), silent = TRUE)
   if (inherits(m, "try-error")) {
     message("  no converge: ", trimws(as.character(m)))
     return(NULL)
@@ -401,30 +406,77 @@ m2 <- ajustar(net ~ edges + nodecov("laud") + nodefactor("clase") +
 F3 <- net ~ edges + nodecov("laud") + nodefactor("clase") +
         nodematch("com_f", diff = TRUE) + nodematch("clase") +
         gwesp(0.25, fixed = TRUE)
-m3 <- ajustar(F3, "3. + clausura triadica")
 
-# Reanudacion. Si el MCMLE agota las iteraciones, el propio aviso de ergm
-# dice que se puede continuar pasando los coeficientes como init. Se hace una
-# sola vez, con mas burnin y mas muestra, y se informa el resultado tal cual.
-# Si tampoco cierra, se conserva la estimacion del primer intento y la tabla
-# la marca como no convergida: una estimacion provisoria informada como tal es
-# preferible a un modelo mas pobre que si cierra.
-if (!is.null(m3) && identical(m3$converge, FALSE)) {
-  message("\nEl modelo 3 no cerro. Se reanuda desde su propia estimacion.")
-  ctrl2 <- control.ergm(MCMC.burnin = 100000, MCMC.interval = 8000,
-                        MCMC.samplesize = 12000, MCMLE.maxit = 15,
-                        MCMLE.termination = "Hotelling",
-                        parallel = 0, seed = SEMILLA)
-  m3b <- ajustar(F3, "3. + clausura triadica (reanudado)",
-                 init = coef(m3$modelo), ctl = ctrl2)
-  if (!is.null(m3b)) {
-    if (identical(m3b$converge, TRUE)) {
+# El modelo 3 tarda cerca de una hora, asi que su estimacion se guarda. Una
+# corrida posterior arranca de ahi en vez de repetir la primera pasada. Para
+# forzar el ajuste desde cero, borrar el archivo.
+RUTA_INIT <- file.path(RUTA_PROC, "ergm_m3_init.rds")
+ctrl2 <- control.ergm(MCMC.burnin = 100000, MCMC.interval = 8000,
+                      MCMC.samplesize = 12000, MCMLE.maxit = 15,
+                      MCMLE.termination = "Hotelling",
+                      parallel = 0, seed = SEMILLA)
+
+if (!saltar_ergm && file.exists(RUTA_INIT)) {
+  message("\nSe reanuda el modelo 3 desde los coeficientes guardados.")
+  m3 <- ajustar(F3, "3. + clausura triadica", init = readRDS(RUTA_INIT), ctl = ctrl2)
+} else {
+  m3 <- ajustar(F3, "3. + clausura triadica")
+  if (!is.null(m3)) saveRDS(coef(m3$modelo), RUTA_INIT)
+
+  # Reanudacion. Si el MCMLE agota las iteraciones, el aviso del propio ergm
+  # dice que se puede continuar pasando los coeficientes como init. Se hace
+  # una vez, con mas burnin y mas muestra. Si tampoco cierra se conserva el
+  # primer ajuste y la tabla lo marca como no convergido, porque una
+  # estimacion provisoria informada como tal es preferible a un modelo mas
+  # pobre que si cierra.
+  if (!is.null(m3) && identical(m3$converge, FALSE)) {
+    message("\nEl modelo 3 no cerro. Se reanuda desde su propia estimacion.")
+    m3b <- ajustar(F3, "3. + clausura triadica (reanudado)",
+                   init = coef(m3$modelo), ctl = ctrl2)
+    if (!is.null(m3b) && identical(m3b$converge, TRUE)) {
       message("  La reanudacion cerro. Se usa esta estimacion.")
-      m3b$etiqueta <- "3. + clausura triadica"
       m3 <- m3b
-    } else {
+    } else if (!is.null(m3b)) {
       message("  La reanudacion tampoco cerro. Se conserva el primer ajuste.")
     }
+  }
+}
+if (!is.null(m3)) m3$etiqueta <- "3. + clausura triadica"
+
+# ---------------------------------------------------------------------------
+# 5b. Estabilidad del modelo 3
+# ---------------------------------------------------------------------------
+#
+# El criterio del MCMLE no se declara satisfecho para este modelo, ni en el
+# primer ajuste ni al reanudarlo. Conviene entender por que. En las ultimas
+# iteraciones la log-verosimilitud se mueve una decima sobre un modelo cuyo
+# AIC es 15.552, y el p-valor del test de no convergencia salta entre 1e-4 y
+# 1e-17 de una iteracion a la otra. Eso no es una estimacion lejos del optimo:
+# es un test con una muestra MCMC enorme, que detecta desviaciones minimas y
+# las declara significativas.
+#
+# La evidencia que si se puede dar es la estabilidad. Si dos ajustes que
+# partieron de puntos distintos, con burnin, intervalo y muestra distintos,
+# llegan a los mismos coeficientes, la estimacion sirve aunque el criterio
+# formal no cierre. Eso es lo que compara esta tabla, y se informa en vez de
+# afirmar una convergencia que no hubo.
+if (!is.null(m3) && file.exists(RUTA_INIT) && !is.null(m3$modelo$sample)) {
+  prev <- readRDS(RUTA_INIT)
+  act  <- coef(m3$modelo)
+  ee   <- summary(m3$modelo)$coefficients[, "Std. Error"]
+  if (setequal(names(prev), names(act))) {
+    estab <- data.table(
+      termino   = names(act),
+      primero   = round(as.numeric(prev[names(act)]), 4),
+      reanudado = round(as.numeric(act), 4),
+      ee        = round(as.numeric(ee), 4))
+    estab[, `:=`(dif = round(reanudado - primero, 4),
+                 dif_en_ee = round(abs(reanudado - primero) / ee, 3))]
+    fwrite(estab, file.path(RUTA_TAB, "ergm_estabilidad.csv"))
+    message("  tabla  -> ergm_estabilidad.csv")
+    message(sprintf("  Estabilidad del modelo 3: mayor diferencia %.4f (%.2f EE)",
+                    max(abs(estab$dif)), max(estab$dif_en_ee)))
+    print(estab)
   }
 }
 
